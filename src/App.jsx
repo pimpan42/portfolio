@@ -29,7 +29,7 @@ export default function App() {
   const t = (th, english) => (en ? english : th);
   const profile = useMemo(() => localize(PROFILE, en), [en]);
   const projects = useMemo(() => PROJECTS.map((p) => localize(p, en)), [en]);
-  const title = city ? profile.name.replace('ฟาร์ม', 'เมือง').replace('Farm', 'City') : profile.name;
+  const title = profile.name;
 
   useEffect(() => {
     document.body.dataset.mode = mode;

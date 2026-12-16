@@ -3,7 +3,7 @@
 // หลายรูป: ใช้ images: ['images/a.png', 'images/b.png']
 
 export const PROFILE = {
-  name: 'ฟาร์มผลงานของ Pimpan',
+  name: 'ผลงานของ Pimpan',
   fullName: 'Pimpan Tavarothorn',
   position: 'Frontend Developer · React.js · JavaScript',
   tagline: 'เลื่อนลงมาเดินชมผลงานด้วยกันนะ 🌱',
@@ -45,7 +45,7 @@ export const PROFILE = {
   // ข้อความภาษาอังกฤษ: แก้ข้อมูลภาษาไทยแล้วอย่าลืมแก้ตรงนี้ด้วย
   en: {
     careers: [{"place": "Sunvending Technology", "short": "SUNVENDING", "years": "2021", "role": "Mobile Developer (Intern)", "works": ["Internship in mobile app development"], "size": 55, "crop": "🥕"}, {"place": "SABUY Solutions", "short": "SABUY", "years": "2021", "role": "Frontend Developer", "works": ["Frontend development"], "size": 80, "crop": "🌽"}, {"place": "4.0", "short": "4.0", "years": "2022–Present", "role": "Frontend Developer · UX/UI", "works": ["e-Service Plus, Department of Lands", "Audit Workflow, GH Bank", "Project KPI, Government Savings Bank (Tester)", "CU HIS, Small Animal Teaching Hospital", "e-Service MOL (System Support · Data Recovery)", "VRU English Exam System", "Pro-Check, NBTC", "National Institute of Educational Testing Service, NIETS (UX/UI)", "AMI Mobile, Provincial Electricity Authority"], "size": 160, "crop": "🌳"}, {"place": "Freelance", "short": "FREELANCE", "years": "Independent", "role": "Frontend Developer", "works": ["Karin Dental Clinic website (HTML, CSS)"], "size": 65, "crop": "🌻"}],
-    name: "Pimpan's Portfolio Farm",
+    name: "Pimpan's Portfolio",
     tagline: "Scroll down and take a walk through my work 🌱",
     contact: "Interested in working together? Get in touch",
     highlights: ["About 5 years of experience", "Government, banking and hospital projects", "UX/UI and mobile background", "Can start within 30 days"],
