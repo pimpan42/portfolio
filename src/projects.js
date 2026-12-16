@@ -10,7 +10,7 @@ export const PROFILE = {
   contact: 'ข้อมูลติดต่อ',
   email: 'piecefive42@gmail.com',
   phone: '',
-  highlights: ['ประสบการณ์ประมาณ 5 ปี', 'งานหน่วยงานรัฐ ธนาคาร และโรงพยาบาล', 'พื้นฐาน UX/UI และ Mobile', 'เริ่มงานได้ภายใน 30 วัน'],
+  highlights: ['ประสบการณ์ประมาณ 5 ปี', 'งานหน่วยงานรัฐ ธนาคาร และโรงพยาบาล', 'พื้นฐาน UX/UI และ Mobile', 'เริ่มงานได้ทันที'],
   // ข้อมูลส่วนตัวในฉากตกปลา: ปลา 1 ตัว = 1 หัวข้อ
   about: [
     { fish: '🐟', title: 'เกี่ยวกับฉัน', lines: ['Pimpan Tavarothorn', 'Frontend Developer ประสบการณ์ประมาณ 5 ปี ด้าน React.js, การเชื่อมต่อ REST API และดูแลระบบให้หน่วยงานรัฐ ธนาคาร และโรงพยาบาล', 'ทำงานร่วมกับ System Analyst และทีม Backend ใช้ Claude และ ChatGPT ช่วยให้พัฒนาเร็วขึ้น'] },
@@ -48,7 +48,7 @@ export const PROFILE = {
     name: "Pimpan's Portfolio",
     tagline: "Selected web and mobile application projects",
     contact: "Contact information",
-    highlights: ["About 5 years of experience", "Government, banking and hospital projects", "UX/UI and mobile background", "Can start within 30 days"],
+    highlights: ["About 5 years of experience", "Government, banking and hospital projects", "UX/UI and mobile background", "Available immediately"],
     about: [{"fish": "🐟", "title": "About me", "lines": ["Pimpan Tavarothorn", "Frontend Developer with about 5 years of experience in React.js, REST API integration and system maintenance for government agencies, banks and hospitals", "I work with System Analysts and backend teams, and use Claude and ChatGPT to develop faster"]}, {"fish": "🐠", "title": "Education", "lines": ["Bachelor's degree in Information Technology (2018–2022)", "Faculty of Science and Technology, Suan Sunandha Rajabhat University"]}, {"fish": "🐡", "title": "Technical skills", "lines": ["JavaScript, React.js, Next.js, React Native, HTML5 / CSS3, REST API, Responsive Web Design", "Material UI, Ant Design, Tailwind CSS, SQL / PostgreSQL, Java, C#, Xamarin"]}, {"fish": "🦐", "title": "Tools", "lines": ["Claude, ChatGPT, Figma, Git, OneWeb, Postman, Android Studio, Docker"]}, {"fish": "🐙", "title": "UX/UI design", "lines": ["Figma, Adobe XD, UX/UI Design, Responsive Design"]}, {"fish": "🐳", "title": "Contact me", "lines": ["✉ piecefive42@gmail.com", "📍 Bangkok, Thailand", "🗓 Available immediately"]}],
     experience: [["2026–Present", "e-Services, Department of Lands", "Frontend Developer"], ["2026", "Audit Workflow, GH Bank", "Developer"], ["2025–2026", "Project KPI, Government Savings Bank", "Tester"], ["2024–2025", "Chulalongkorn Small Animal Teaching Hospital", "MA / Frontend Developer"], ["2024", "e-Service MOL", "System Support · Data Recovery"], ["2023–2024", "VRU English Exam System", "Frontend Developer"], ["2023", "Pro-Check, NBTC", "MA / Developer"], ["2023", "National Institute of Educational Testing Service (NIETS)", "UX/UI Designer"], ["2022–2023", "PEA Electricity Meter App", "Developer · C#, Xamarin"], ["2021", "SABUY Solutions", "Frontend Developer"], ["2021", "Sunvending Technology", "Mobile Developer (Intern)"], ["Freelance", "Karin Dental Clinic", "Frontend Developer · HTML, CSS"]],
   },
