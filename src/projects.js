@@ -6,8 +6,8 @@ export const PROFILE = {
   name: 'ผลงานของ Pimpan',
   fullName: 'Pimpan Tavarothorn',
   position: 'Frontend Developer · React.js · JavaScript',
-  tagline: 'เลื่อนลงมาเดินชมผลงานด้วยกันนะ 🌱',
-  contact: 'สนใจร่วมงานกัน ติดต่อได้เลย',
+  tagline: 'ผลงานด้านการพัฒนาเว็บไซต์และแอปพลิเคชัน',
+  contact: 'ข้อมูลติดต่อ',
   email: 'piecefive42@gmail.com',
   phone: '',
   highlights: ['ประสบการณ์ประมาณ 5 ปี', 'งานหน่วยงานรัฐ ธนาคาร และโรงพยาบาล', 'พื้นฐาน UX/UI และ Mobile', 'เริ่มงานได้ภายใน 30 วัน'],
@@ -23,7 +23,7 @@ export const PROFILE = {
   // รายการสำหรับหน้า "สรุปใน 30 วินาที"
   experience: [
     ['2026–ปัจจุบัน', 'e-Services กรมที่ดิน', 'Frontend Developer'],
-    ['2026', 'Workflow งานตรวจสอบ ธอส.', 'ทีมโครงการ'],
+    ['2026', 'Workflow งานตรวจสอบ ธอส.', 'Developer'],
     ['2025–2026', 'Project KPI ธนาคารออมสิน', 'Tester'],
     ['2024–2025', 'โรงพยาบาลสัตว์เล็ก จุฬาฯ', 'MA / Frontend Developer'],
     ['2024', 'e-Service MOL', 'System Support · Data Recovery'],
@@ -46,11 +46,11 @@ export const PROFILE = {
   en: {
     careers: [{"place": "Sunvending Technology", "short": "SUNVENDING", "years": "2021", "role": "Mobile Developer (Intern)", "works": ["Internship in mobile app development"], "size": 55, "crop": "🥕"}, {"place": "SABUY Solutions", "short": "SABUY", "years": "2021", "role": "Frontend Developer", "works": ["Frontend development"], "size": 80, "crop": "🌽"}, {"place": "4.0", "short": "4.0", "years": "2022–Present", "role": "Frontend Developer · UX/UI", "works": ["e-Service Plus, Department of Lands", "Audit Workflow, GH Bank", "Project KPI, Government Savings Bank (Tester)", "CU HIS, Small Animal Teaching Hospital", "e-Service MOL (System Support · Data Recovery)", "VRU English Exam System", "Pro-Check, NBTC", "National Institute of Educational Testing Service, NIETS (UX/UI)", "AMI Mobile, Provincial Electricity Authority"], "size": 160, "crop": "🌳"}, {"place": "Freelance", "short": "FREELANCE", "years": "Independent", "role": "Frontend Developer", "works": ["Karin Dental Clinic website (HTML, CSS)"], "size": 65, "crop": "🌻"}],
     name: "Pimpan's Portfolio",
-    tagline: "Scroll down and take a walk through my work 🌱",
-    contact: "Interested in working together? Get in touch",
+    tagline: "Selected web and mobile application projects",
+    contact: "Contact information",
     highlights: ["About 5 years of experience", "Government, banking and hospital projects", "UX/UI and mobile background", "Can start within 30 days"],
     about: [{"fish": "🐟", "title": "About me", "lines": ["Pimpan Tavarothorn", "Frontend Developer with about 5 years of experience in React.js, REST API integration and system maintenance for government agencies, banks and hospitals", "I work with System Analysts and backend teams, and use Claude and ChatGPT to develop faster"]}, {"fish": "🐠", "title": "Education", "lines": ["Bachelor's degree in Information Technology (2018–2022)", "Faculty of Science and Technology, Suan Sunandha Rajabhat University"]}, {"fish": "🐡", "title": "Technical skills", "lines": ["JavaScript, React.js, Next.js, React Native, HTML5 / CSS3, REST API, Responsive Web Design", "Material UI, Ant Design, Tailwind CSS, SQL / PostgreSQL, Java, C#, Xamarin"]}, {"fish": "🦐", "title": "Tools", "lines": ["Claude, ChatGPT, Figma, Git, OneWeb, Postman, Android Studio, Docker"]}, {"fish": "🐙", "title": "UX/UI design", "lines": ["Figma, Adobe XD, UX/UI Design, Responsive Design"]}, {"fish": "🐳", "title": "Contact me", "lines": ["✉ piecefive42@gmail.com", "📍 Bangkok, Thailand", "🗓 Available immediately"]}],
-    experience: [["2026–Present", "e-Services, Department of Lands", "Frontend Developer"], ["2026", "Audit Workflow, GH Bank", "Project team"], ["2025–2026", "Project KPI, Government Savings Bank", "Tester"], ["2024–2025", "Chulalongkorn Small Animal Teaching Hospital", "MA / Frontend Developer"], ["2024", "e-Service MOL", "System Support · Data Recovery"], ["2023–2024", "VRU English Exam System", "Frontend Developer"], ["2023", "Pro-Check, NBTC", "MA / Developer"], ["2023", "National Institute of Educational Testing Service (NIETS)", "UX/UI Designer"], ["2022–2023", "PEA Electricity Meter App", "Developer · C#, Xamarin"], ["2021", "SABUY Solutions", "Frontend Developer"], ["2021", "Sunvending Technology", "Mobile Developer (Intern)"], ["Freelance", "Karin Dental Clinic", "Frontend Developer · HTML, CSS"]],
+    experience: [["2026–Present", "e-Services, Department of Lands", "Frontend Developer"], ["2026", "Audit Workflow, GH Bank", "Developer"], ["2025–2026", "Project KPI, Government Savings Bank", "Tester"], ["2024–2025", "Chulalongkorn Small Animal Teaching Hospital", "MA / Frontend Developer"], ["2024", "e-Service MOL", "System Support · Data Recovery"], ["2023–2024", "VRU English Exam System", "Frontend Developer"], ["2023", "Pro-Check, NBTC", "MA / Developer"], ["2023", "National Institute of Educational Testing Service (NIETS)", "UX/UI Designer"], ["2022–2023", "PEA Electricity Meter App", "Developer · C#, Xamarin"], ["2021", "SABUY Solutions", "Frontend Developer"], ["2021", "Sunvending Technology", "Mobile Developer (Intern)"], ["Freelance", "Karin Dental Clinic", "Frontend Developer · HTML, CSS"]],
   },
 };
 
@@ -61,7 +61,7 @@ export const PROJECTS = [
     did: ['พัฒนา Frontend ตามแบบ UI', 'พัฒนาฟังก์ชันของระบบและเชื่อมต่อ REST API'],
     en: {"title": "e-Service Plus, Department of Lands", "season": "🌸 2026–Present", "desc": "Online services of the Department of Lands: submit requests, track their status, and pay by QR code or at a kiosk", "did": ["Built the frontend from UI designs", "Developed system features and integrated REST APIs"]},
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'REST API'], image: 'images/eservice.png', link: '' },
-  { title: 'Workflow งานตรวจสอบ ธอส.', theme: 'spring', season: '🌸 2026', role: '',
+  { title: 'Workflow งานตรวจสอบ ธอส.', theme: 'spring', season: '🌸 2026', role: 'Developer',
     desc: 'ระบบ Workflow แบบ low-code (OneWeb) สนับสนุนงานตรวจสอบของธนาคารอาคารสงเคราะห์ ส่งรายงาน ดึงกลับ ส่งกลับแก้ไข มอบหมายและโอนงาน แนบหลักฐาน แจ้งเตือน จัดการสิทธิ์ และ Dashboard ภาพรวม',
     did: [], // ใส่หน้าที่ของคุณ เช่น ['...', '...'] แล้วหัวข้อ "สิ่งที่ทำ" จะแสดง
     en: {"title": "Audit Workflow, GH Bank", "desc": "A low-code (OneWeb) workflow system supporting audit work at the Government Housing Bank: submit, recall and return reports, assign and transfer tasks, attach evidence, notifications, permissions and an overview dashboard"},
@@ -81,7 +81,7 @@ export const PROJECTS = [
     did: ['ดูแลและบำรุงรักษาแอป (MA) ทั้งเวอร์ชัน Android และ iOS', 'แก้ไขข้อผิดพลาดให้แอปทำงานได้ราบรื่น', 'ปรับปรุง UI ให้ใช้งานง่ายขึ้น', 'อัปเดตเวอร์ชันและเผยแพร่ขึ้น Play Store และ App Store'],
     en: {"title": "Pro-Check, NBTC", "desc": "A mobile app from the NBTC that helps people find and compare mobile and home internet packages, filtering by provider, price, usage and speed. I maintained it (MA) on both Android and iOS.", "did": ["Maintained the app (MA) on both Android and iOS", "Fixed bugs to keep the app running smoothly", "Improved the UI to make it easier to use", "Released version updates on Play Store and App Store"]},
     tags: ['Android Studio', 'Xcode', 'Android', 'iOS', 'UI'], images: ['images/procheck-logo.jpg', 'images/procheck-login.jpg', 'images/procheck-home.jpg', 'images/procheck-mobile.jpg', 'images/procheck-internet.jpg'], link: '' },
-  { title: 'DLT FVP', theme: 'winter', season: '❄️ Mobile App', role: '',
+  { title: 'DLT FVP', theme: 'winter', season: '❄️ Mobile App', role: 'Frontend Developer',
     desc: 'แอปสำหรับรถต่างประเทศและนักท่องเที่ยว มีแผนที่ สายด่วน ข่าวสาร และข้อมูลใบอนุญาตใช้รถ',
     did: ['แผนที่และค้นหาร้านอาหาร โรงพยาบาล สถานีตำรวจ', 'รองรับภาษาไทยและอังกฤษ', 'เผยแพร่แอปขึ้น Play Store และ App Store'],
     en: {"desc": "An app for foreign vehicles and tourists with maps, hotlines, news and vehicle permit information", "did": ["Map and search for restaurants, hospitals and police stations", "Thai and English language support", "Published the app on Play Store and App Store"]},

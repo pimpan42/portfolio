@@ -92,22 +92,22 @@ export default function Shooter({ profile }) {
 
   return (
     <>
-      <button type="button" className="btn about" onClick={openScene}>{t('🎯 รู้จักฉัน', '🎯 About me')}</button>
+      <button type="button" className="btn about" onClick={openScene}>{t('เกี่ยวกับฉัน', 'About me')}</button>
       <dialog ref={dialogRef} className="pond" onClose={() => { setOpen(false); game.current.shot = null; }}>
         <div className="sheet">
           <div className="pond-head">
-            <h2>{t('ยิงบั๊ก รู้จัก', 'Squash bugs to meet')} {profile.fullName.split(' ')[0]}</h2>
+            <h2>{t('เกี่ยวกับ', 'About')} {profile.fullName.split(' ')[0]}</h2>
             <button type="button" className="btn" onClick={() => dialogRef.current.close()}>{t('✕ ปิด', '✕ Close')}</button>
           </div>
           <canvas ref={canvasRef} width="160" height="100" onPointerDown={fire} />
           <p className="status" role="status">
             {{
-              ready: t('รอให้บั๊กบินมาตรงกลาง แล้วกดยิง', 'Wait for the bug to reach the middle, then shoot'),
-              hit: t('โดนแล้ว! บั๊กถูกแก้เรียบร้อย', 'Hit! Bug fixed'),
-              miss: t('พลาดไปนิด ลองใหม่นะ', 'Just missed, try again'),
+              ready: t('กดแก้บั๊กเมื่ออยู่ตรงกลาง เพื่อแสดงข้อมูลทีละหัวข้อ', 'Fix each bug at the centre to reveal a topic'),
+              hit: t('แก้บั๊กสำเร็จ', 'Bug fixed'),
+              miss: t('ยังไม่ตรงตำแหน่ง กรุณาลองอีกครั้ง', 'Not aligned. Please try again'),
             }[message]}
           </p>
-          <button type="button" className="btn cast" onClick={fire}>{t('🔫 ยิง!', '🔫 Shoot!')}</button>
+          <button type="button" className="btn cast" onClick={fire}>{t('แก้บั๊ก', 'Fix bug')}</button>
           <div className="basket">
             {topics.map((f, i) => (
               <button key={f.title} type="button" disabled={i >= got} aria-pressed={shown === i} onClick={() => setShown(i)}>
@@ -123,7 +123,7 @@ export default function Shooter({ profile }) {
           )}
           {got < topics.length && (
             <button type="button" className="skip" onClick={() => { setCount(topics.length); setShown(0); }}>
-              {t('ไม่มีเวลาเล่น? เปิดดูข้อมูลทั้งหมด', 'No time to play? Show everything')}
+              {t('แสดงข้อมูลทั้งหมด', 'Show all')}
             </button>
           )}
         </div>

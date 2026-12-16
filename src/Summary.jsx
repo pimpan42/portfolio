@@ -7,7 +7,7 @@ export default function Summary({ profile }) {
   const ref = useRef(null);
   return (
     <>
-      <button type="button" className="btn quick" onClick={() => { ref.current.showModal(); ref.current.scrollTop = 0; }}>{t('⚡ สรุปใน 30 วินาที', '⚡ 30-sec summary')}</button>
+      <button type="button" className="btn quick" onClick={() => { ref.current.showModal(); ref.current.scrollTop = 0; }}>{t('สรุปประวัติโดยย่อ', 'Profile summary')}</button>
       <dialog ref={ref} onClick={(e) => e.target === ref.current && ref.current.close()}>
         <div className="sheet">
           <h2>{profile.fullName}</h2>

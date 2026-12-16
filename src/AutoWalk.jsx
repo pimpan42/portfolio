@@ -30,7 +30,7 @@ export default function AutoWalk() {
 
   return (
     <button ref={buttonRef} className="btn auto" onClick={() => setOn(!on)}>
-      {on ? t('⏸ หยุดเดิน', '⏸ Stop') : t('▶ เดินอัตโนมัติ', '▶ Auto walk')}
+      {on ? t('หยุดเลื่อน', 'Stop') : t('เลื่อนอัตโนมัติ', 'Auto scroll')}
     </button>
   );
 }

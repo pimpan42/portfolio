@@ -30,7 +30,7 @@ export default function Career({ careers, city }) {
 
   return (
     <section className="career board">
-      <h2>{city ? t('🏗️ สร้างเมืองอาชีพ', '🏗️ Build my career tower') : t('🌱 สวนประสบการณ์', '🌱 My career garden')}</h2>
+      <h2>{city ? t('ประวัติการทำงาน', 'Work experience') : t('ประวัติการทำงาน', 'Work experience')}</h2>
       {city ? <Stack key={round} careers={careers} done={done} onPlace={open} /> : <Garden key={round} careers={careers} done={done} onPlant={open} />}
       <div className="chips">
         {careers.map((c, i) => (
@@ -52,11 +52,11 @@ export default function Career({ careers, city }) {
         </div>
       )}
       {done.size > 0 && (
-        <button type="button" className="btn restart" onClick={restart}>{t('🔄 เล่นใหม่', '🔄 Play again')}</button>
+        <button type="button" className="btn restart" onClick={restart}>{t('เริ่มใหม่', 'Start over')}</button>
       )}
       {all
-        ? <p className="quest">{city ? t('🌃 ต่อครบทุกชั้นแล้ว!', '🌃 All floors stacked!') : t('🧺 ปลูกครบทุกแปลงแล้ว!', '🧺 Every plot planted!')}</p>
-        : <button type="button" className="skip" onClick={openAll}>{t('ไม่มีเวลาเล่น? ดูทั้งหมด', 'No time to play? Show everything')}</button>}
+        ? <p className="status">{city ? t('แสดงประวัติการทำงานครบแล้ว', 'All work experience shown') : t('แสดงประวัติการทำงานครบแล้ว', 'All work experience shown')}</p>
+        : <button type="button" className="skip" onClick={openAll}>{t('แสดงข้อมูลทั้งหมด', 'Show all')}</button>}
     </section>
   );
 }

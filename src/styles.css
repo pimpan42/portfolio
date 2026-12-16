@@ -7,7 +7,7 @@ body[data-theme="winter"] { --grass:#cfe3f0; }
 body[data-theme="harvest"] { --grass:#e3cb5c; }
 .px, canvas { image-rendering:pixelated; }
 
-header { min-height:62vh; display:flex; flex-direction:column; align-items:center; padding:9vh 20px 0; text-align:center; position:relative; overflow:hidden;
+header { display:flex; flex-direction:column; align-items:center; padding:9vh 20px 32px; text-align:center; position:relative; overflow:hidden;
   background:linear-gradient(#8fd3ff 0%, #d6f1ff 68%, var(--grass) 68.2%); }
 .board { position:relative; background:var(--paper); border:6px solid var(--wood); border-radius:14px;
   box-shadow:0 0 0 4px var(--wood-dark), 0 10px 0 4px rgba(0,0,0,.15); padding:18px 34px; max-width:92vw; }

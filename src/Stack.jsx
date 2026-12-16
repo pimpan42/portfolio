@@ -74,16 +74,16 @@ export default function Stack({ careers, done, onPlace }) {
 
   return (
     <>
-      <p>{t('กดวางตอนที่ชั้นใหม่ตรงกับชั้นล่าง', 'Drop each floor when it lines up with the one below')}</p>
+      <p>{t('วางอาคารให้ตรงกันเพื่อแสดงประวัติการทำงานแต่ละแห่ง', 'Align and place each floor to reveal a position')}</p>
       <canvas ref={canvasRef} className="field" width="220" height="180" onPointerDown={drop} aria-label={t('เกมต่อตึก', 'Tower stacking game')} />
       <p className="status" role="status">
-        {next < 0 ? t('ตึกเสร็จแล้ว!', 'Tower complete!') : {
-          ready: t('ชั้นล่างสุดคือที่ทำงานแรก', 'The bottom floor is my first job'),
-          hit: t('ตรงเป๊ะ! ต่อชั้นต่อไปได้เลย', 'Nice! Add the next floor'),
-          miss: t('เอียงไปหน่อย ลองใหม่', 'Off centre, try again'),
+        {next < 0 ? t('ครบทุกชั้นแล้ว', 'Tower complete') : {
+          ready: t('เรียงจากที่ทำงานแรกขึ้นไป', 'Ordered from the first position upwards'),
+          hit: t('วางสำเร็จ สามารถวางชั้นถัดไปได้', 'Placed. Continue with the next floor'),
+          miss: t('ตำแหน่งยังไม่ตรง กรุณาลองอีกครั้ง', 'Not aligned. Please try again'),
         }[message]}
       </p>
-      <button type="button" className="btn cast" disabled={next < 0} onClick={drop}>{t('🏗️ วางชั้น', '🏗️ Drop floor')}</button>
+      <button type="button" className="btn cast" disabled={next < 0} onClick={drop}>{t('วางชั้น', 'Place floor')}</button>
     </>
   );
 }

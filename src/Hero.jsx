@@ -44,7 +44,7 @@ export default function Hero({ worldRef, trackRef, layout, onNear, city }) {
       if (near !== lastNear) {
         lastNear = near;
         onNear(near);
-        if (near >= 0) bubble.textContent = `${t('! เจอ', '! Found')} ${stops[near].title}`;
+        if (near >= 0) bubble.textContent = `${t('ผลงาน:', 'Project:')} ${stops[near].title}`;
         bubble.classList.toggle('on', near >= 0);
       }
       frameId = requestAnimationFrame(tick);

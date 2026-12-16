@@ -18,7 +18,7 @@
   body .auto { right:10px; bottom:10px; }
   body .bag > .btn, body .auto { margin:0; padding:6px 12px; font-size:.78rem; box-shadow:0 3px 8px rgba(0,0,0,.25); border-radius:20px; }
 
-  body header { min-height:42vh; padding:80px 16px 0; }
+  body header { padding:80px 16px 24px; }
   body .board { border-width:3px; box-shadow:0 0 0 2px var(--wood-dark), 0 6px 14px rgba(0,0,0,.2); padding:14px 16px; }
   body h1 { font-size:1.5rem; }
   body .hint { margin-top:14px; font-size:.85rem; }

@@ -13,17 +13,21 @@ function computeLayout(width, height, cards, projects) {
   const space = cardW + (width <= 700 ? 48 : 110);
   const first = Math.max(cardW / 2 + 16, width * 0.5);
   const positions = [], stops = [];
+  let tallest = 0;
 
   cards.forEach((card, i) => {
     const x = first + i * space;
     // ย่อการ์ดให้พอดีกับจอเตี้ย
     const scale = Math.max(0.5, Math.min(1, (height - 250) / cardH));
+    tallest = Math.max(tallest, cardH * scale);
     positions.push({ left: x - cardW / 2, bottom: 180, scale, transformOrigin: 'bottom center' });
     stops.push({ x, title: projects[i].title });
   });
 
+  // ดึงฉากขึ้นเท่ากับที่ว่างเหนือการ์ด การ์ดใบแรกจะอยู่ใต้ "เลื่อนลง" พอดี
+  const lift = Math.max(0, height - 180 - tallest - 24);
   const trackWidth = stops.at(-1).x + width * (1 - HERO_AT);
-  return { width, height, trackWidth, shift: Math.max(0, trackWidth - width), positions, stops };
+  return { width, height, lift, trackWidth, shift: Math.max(0, trackWidth - width), positions, stops };
 }
 
 function makeDecos({ trackWidth }, sprites) {
@@ -76,7 +80,7 @@ export default function World({ projects, onVisit, onPick, city }) {
   const [edge, road, line] = ROAD[city ? 'city' : 'farm'];
 
   return (
-    <main className="world" ref={worldRef} style={{ height: layout ? layout.height + layout.shift : undefined }}>
+    <main className="world" ref={worldRef} style={{ height: layout ? layout.height + layout.shift : undefined, marginTop: layout ? -layout.lift : undefined }}>
       <div className="view" ref={viewRef} onScroll={(e) => { e.currentTarget.scrollLeft = 0; }}>
         <div className="track" ref={trackRef} style={{ width: layout?.trackWidth }} onFocus={follow}>
           {decos.map((deco, i) => (

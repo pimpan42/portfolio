@@ -80,12 +80,12 @@ export default function Garden({ careers, done, onPlant }) {
 
   return (
     <>
-      <p>{t('แตะจุดที่อยากเดินไป หรือใช้ปุ่มลูกศร พอถึงแปลงแล้วกดปลูก', 'Tap where to walk, or use the arrow keys. Plant when you reach a plot')}</p>
+      <p>{t('แตะหรือใช้ปุ่มลูกศรเพื่อไปยังแปลง แล้วกดปลูกเพื่อแสดงข้อมูล', 'Tap or use the arrow keys to reach a plot, then plant to reveal a position')}</p>
       <canvas ref={canvasRef} className="field" width="220" height="150" tabIndex="0" aria-label={t('แปลงผัก', 'Vegetable field')}
         onPointerDown={walkTo} onKeyDown={onKey} onKeyUp={(e) => game.current.held.delete(e.key)} onBlur={() => game.current.held.clear()} />
       <button type="button" className="btn cast" disabled={near < 0} onClick={plant}>
-        {near < 0 ? t('🚶 เดินไปที่แปลง', '🚶 Walk to a plot')
-          : done.has(near) ? `🌻 ${careers[near].short}` : t('🌱 ปลูก', '🌱 Plant')}
+        {near < 0 ? t('ไปที่แปลง', 'Go to a plot')
+          : done.has(near) ? `🌻 ${careers[near].short}` : t('ปลูก', 'Plant')}
       </button>
     </>
   );

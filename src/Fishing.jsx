@@ -87,21 +87,21 @@ export default function Fishing({ profile }) {
   const openScene = () => { setOpen(true); dialogRef.current.showModal(); dialogRef.current.scrollTop = 0; };
   const caught = Math.min(count, fishes.length);
   const message = {
-    idle: t('กดเหวี่ยงเบ็ด แล้วรอให้มีเครื่องหมาย ! ค่อยกดดึง', 'Cast your line, wait for the ! mark, then pull'),
-    waiting: t('รอปลากินเบ็ด...', 'Waiting for a bite...'),
-    bite: t('ปลากินเบ็ดแล้ว! ดึงเลย!', 'A bite! Pull now!'),
-    caught: t('ตกได้แล้ว!', 'You caught one!'),
-    missed: early ? t('ดึงเร็วไปนิด ลองใหม่นะ', 'Too early, try again') : t('ปลาหนีไปแล้ว ลองใหม่นะ', 'It got away, try again'),
+    idle: t('เหวี่ยงเบ็ด แล้วกดดึงเมื่อปรากฏเครื่องหมาย !', 'Cast, then pull when the ! mark appears'),
+    waiting: t('กำลังรอ...', 'Waiting...'),
+    bite: t('กดดึงได้', 'Pull now'),
+    caught: t('แสดงข้อมูลแล้ว', 'Topic revealed'),
+    missed: early ? t('ดึงเร็วเกินไป กรุณาลองอีกครั้ง', 'Too early. Please try again') : t('ไม่ทันเวลา กรุณาลองอีกครั้ง', 'Too late. Please try again'),
   }[phase];
-  const button = phase === 'bite' || phase === 'waiting' ? t('💪 ดึง!', '💪 Pull!') : t('🎣 เหวี่ยงเบ็ด', '🎣 Cast');
+  const button = phase === 'bite' || phase === 'waiting' ? t('ดึง', 'Pull') : t('เหวี่ยงเบ็ด', 'Cast');
 
   return (
     <>
-      <button type="button" className="btn about" onClick={openScene}>{t('🎣 รู้จักฉัน', '🎣 About me')}</button>
+      <button type="button" className="btn about" onClick={openScene}>{t('เกี่ยวกับฉัน', 'About me')}</button>
       <dialog ref={dialogRef} className="pond" onClose={() => { setOpen(false); setPhase('idle'); }}>
         <div className="sheet">
           <div className="pond-head">
-            <h2>{t('ตกปลา รู้จัก', 'Fish to meet')} {profile.fullName.split(' ')[0]}</h2>
+            <h2>{t('เกี่ยวกับ', 'About')} {profile.fullName.split(' ')[0]}</h2>
             <button type="button" className="btn" onClick={() => dialogRef.current.close()}>{t('✕ ปิด', '✕ Close')}</button>
           </div>
           <canvas ref={canvasRef} width="160" height="100" onClick={act} />
@@ -122,7 +122,7 @@ export default function Fishing({ profile }) {
           )}
           {caught < fishes.length && (
             <button type="button" className="skip" onClick={() => { setCount(fishes.length); setShown(0); setPhase('idle'); }}>
-              {t('ไม่มีเวลาตก? เปิดดูข้อมูลทั้งหมด', 'No time to fish? Show everything')}
+              {t('แสดงข้อมูลทั้งหมด', 'Show all')}
             </button>
           )}
         </div>

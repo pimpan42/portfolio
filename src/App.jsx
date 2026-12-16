@@ -22,7 +22,6 @@ const firstMode = () => new URLSearchParams(location.search).get('mode') || 'cit
 export default function App() {
   const [theme, setTheme] = useState('spring');
   const [visited, setVisited] = useState(() => new Set());
-  const done = visited.size === PROJECTS.length;
   const [mode, setMode] = useState(firstMode);
   const city = mode === 'city';
   const [lang, setLang] = useState(firstLang);
@@ -57,7 +56,7 @@ export default function App() {
             🌐 {en ? 'ไทย' : 'EN'}
           </button>
           <button type="button" className="btn" onClick={() => setMode(city ? 'farm' : 'city')}>
-            {city ? t('🌾 ธีมฟาร์ม', '🌾 Farm') : t('🏙️ ธีมเมือง', '🏙️ City')}
+            {city ? t('ธีมฟาร์ม', 'Farm theme') : t('ธีมเมือง', 'City theme')}
           </button>
         </div>
       </nav>
@@ -67,15 +66,14 @@ export default function App() {
         <div className="board">
           <h1>{title}</h1>
           <p><b>{profile.position}</b></p>
-          <p>{city ? profile.tagline.replace('🌱', '🏙️') : profile.tagline}</p>
+          <p>{profile.tagline}</p>
         </div>
-        <p className="hint">{t('⬇ เลื่อนลง', '⬇ Scroll down')}</p>
+        <p className="hint">{t('⬇ เลื่อนลงเพื่อดูผลงาน', '⬇ Scroll to view projects')}</p>
       </header>
       <World projects={projects} onVisit={visit} onPick={setTheme} city={city} />
       <Career careers={profile.careers} city={city} />
       <footer>
         <div className="board">
-          {done && <p className="quest">{t(`🏆 Quest Complete! คุณเดินชมครบ ${PROJECTS.length} ผลงานแล้ว`, `🏆 Quest Complete! You have seen all ${PROJECTS.length} projects`)}</p>}
           <h2>{profile.contact}</h2>
           <a className="btn" href={`mailto:${PROFILE.email}`}>✉ {PROFILE.email}</a>
           {PROFILE.phone && <p>📞 {PROFILE.phone}</p>}

@@ -51,7 +51,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, style, near, onPi
           {open ? t('ย่อ ▴', 'Show less ▴') : t('อ่านเพิ่ม ▾', 'Read more ▾')}
         </button>
       )}
-      {link && <a className="btn" href={link} target="_blank" rel="noopener noreferrer">{t('เข้าไปดู ➜', 'Visit ➜')}</a>}
+      {link && <a className="btn" href={link} target="_blank" rel="noopener noreferrer">{t('ดูเว็บไซต์', 'View website')}</a>}
     </article>
   );
 });

@@ -11,11 +11,11 @@ export default function SkillBag({ projects, visited }) {
     <div className="bag">
       {open && (
         <div className="bag-list tags">
-          {got.length ? got.map((s) => <span key={s}>{s}</span>) : t('เดินไปเจอโปรเจคเพื่อเก็บทักษะ', 'Walk to a project to collect skills')}
+          {got.length ? got.map((s) => <span key={s}>{s}</span>) : t('เลื่อนชมผลงานเพื่อแสดงทักษะที่ใช้', 'Scroll through the projects to list the skills used')}
         </div>
       )}
       <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>
-        🎒 {t('ทักษะ', 'Skills')} <b key={got.length} className="pop">{got.length}/{all.size}</b>
+        {t('ทักษะ', 'Skills')} <b key={got.length} className="pop">{got.length}/{all.size}</b>
       </button>
     </div>
   );
