@@ -10,6 +10,7 @@ import { PROFILE, PROJECTS } from './projects.js';
 import './city.css';
 import Career from './Career.jsx';
 import './career.css';
+import './mobile.css';
 import { Lang } from './lang.js';
 
 const firstLang = () => new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'th';
@@ -48,16 +49,18 @@ export default function App() {
   return (
     <Lang.Provider value={lang}>
       <Weather theme={theme} city={city} />
-      <div className="toggles">
-        <button type="button" className="btn" onClick={() => setLang(en ? 'th' : 'en')} aria-label={t('Switch to English', 'เปลี่ยนเป็นภาษาไทย')}>
-          🌐 {en ? 'ไทย' : 'EN'}
-        </button>
-        <button type="button" className="btn" onClick={() => setMode(city ? 'farm' : 'city')}>
-          {city ? t('🌾 ธีมฟาร์ม', '🌾 Farm') : t('🏙️ ธีมเมือง', '🏙️ City')}
-        </button>
-      </div>
-      <Summary profile={profile} />
-      {city ? <Shooter profile={profile} /> : <Fishing profile={profile} />}
+      <nav className="topbar">
+        <Summary profile={profile} />
+        {city ? <Shooter profile={profile} /> : <Fishing profile={profile} />}
+        <div className="toggles">
+          <button type="button" className="btn" onClick={() => setLang(en ? 'th' : 'en')} aria-label={t('Switch to English', 'เปลี่ยนเป็นภาษาไทย')}>
+            🌐 {en ? 'ไทย' : 'EN'}
+          </button>
+          <button type="button" className="btn" onClick={() => setMode(city ? 'farm' : 'city')}>
+            {city ? t('🌾 ธีมฟาร์ม', '🌾 Farm') : t('🏙️ ธีมเมือง', '🏙️ City')}
+          </button>
+        </div>
+      </nav>
       <header>
         <div className="cloud" style={{ top: '6%' }} />
         <div className="cloud" style={{ top: '30%', animationDelay: '-35s', scale: '.7' }} />

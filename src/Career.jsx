@@ -9,11 +9,13 @@ export default function Career({ careers, city }) {
   const [done, setDone] = useState(() => new Set());
   const [shown, setShown] = useState(null);
   const [round, setRound] = useState(0); // เปลี่ยนค่าเพื่อเริ่มเกมใหม่
+  const [full, setFull] = useState(false); // จอมือถือ: รายการงานโชว์ 3 ข้อก่อน
   const all = done.size === careers.length;
 
   const open = (i) => {
     setDone((d) => new Set(d).add(i));
     setShown(i);
+    setFull(false);
   };
   const openAll = () => {
     setDone(new Set(careers.map((_, i) => i)));
@@ -32,7 +34,7 @@ export default function Career({ careers, city }) {
       {city ? <Stack key={round} careers={careers} done={done} onPlace={open} /> : <Garden key={round} careers={careers} done={done} onPlant={open} />}
       <div className="chips">
         {careers.map((c, i) => (
-          <button key={i} type="button" disabled={!done.has(i)} aria-pressed={shown === i} onClick={() => setShown(i)}>
+          <button key={i} type="button" disabled={!done.has(i)} aria-pressed={shown === i} onClick={() => { setShown(i); setFull(false); }}>
             {done.has(i) ? <><b>{c.place}</b><small>{c.years}</small></> : <b>???</b>}
           </button>
         ))}
@@ -41,7 +43,12 @@ export default function Career({ careers, city }) {
         <div className="catch" role="status">
           <h3>{job.place}</h3>
           <p className="role">{job.role} · {job.years}</p>
-          <ul>{job.works.map((w) => <li key={w}>{w}</li>)}</ul>
+          <ul className={full ? '' : 'short'}>{job.works.map((w) => <li key={w}>{w}</li>)}</ul>
+          {job.works.length > 3 && (
+            <button type="button" className="more" aria-expanded={full} onClick={() => setFull(!full)}>
+              {full ? t('ย่อ ▴', 'Show less ▴') : t(`ดูอีก ${job.works.length - 3} งาน ▾`, `${job.works.length - 3} more ▾`)}
+            </button>
+          )}
         </div>
       )}
       {done.size > 0 && (

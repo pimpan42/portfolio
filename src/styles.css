@@ -57,7 +57,7 @@ footer { display:flex; justify-content:center; padding:60px 20px 120px; text-ali
 .tabs { display:flex; gap:6px; margin:8px 0; }
 .tabs button { flex:1; font:600 .85rem 'Mali',sans-serif; color:var(--ink); background:#f3dfae; border:2px solid var(--wood); border-radius:8px; padding:3px 0; cursor:pointer; }
 .tabs button[aria-pressed="true"] { background:var(--wood-dark); color:#fff; }
-.panel { min-height:96px; font-size:.95rem; }
+.panel { height:9.5em; overflow:auto; font-size:.95rem; }
 .panel ul { padding-left:20px; }
 .weather { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:5; }
 .weather span { position:absolute; top:-30px; opacity:.75; animation:fall linear infinite; }
@@ -94,7 +94,7 @@ button.photo { display:block; width:100%; padding:0; position:relative; cursor:z
 .photo.many { background:#f3e6f3; }
 .photo.many img { object-fit:contain; object-position:center; }
 .photo i { position:absolute; right:6px; bottom:6px; font-style:normal; background:var(--paper); border-radius:8px; padding:0 6px; }
-.thumbs { display:flex; gap:6px; margin-bottom:8px; }
+.thumbs { display:flex; gap:6px; margin-bottom:8px; min-height:52px; }
 .thumbs button { width:52px; height:52px; padding:2px; background:#f3dfae; border:2px solid var(--wood); border-radius:8px; cursor:pointer; }
 .thumbs button[aria-pressed="true"] { border-color:var(--wood-dark); background:#ffe066; }
 .thumbs img { width:100%; height:100%; object-fit:contain; }

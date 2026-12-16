@@ -5,6 +5,10 @@ import { DECOS, CITY_DECOS } from './sprites.js';
 
 // เลื่อนลง = ฉากเลื่อนไปทางขวา: การ์ดเรียงแนวนอนเหนือถนน
 function computeLayout(width, height, cards, projects) {
+  // ทำให้การ์ดสูงเท่ากันทุกใบ: วัดความสูงจริงก่อน แล้วยืดให้เท่าใบที่สูงสุด
+  cards.forEach((card) => { card.style.minHeight = ''; });
+  const cardH = Math.max(...cards.map((card) => card.offsetHeight));
+  cards.forEach((card) => { card.style.minHeight = `${cardH}px`; });
   const cardW = cards[0].offsetWidth;
   const space = cardW + (width <= 700 ? 48 : 110);
   const first = Math.max(cardW / 2 + 16, width * 0.5);
@@ -13,7 +17,7 @@ function computeLayout(width, height, cards, projects) {
   cards.forEach((card, i) => {
     const x = first + i * space;
     // ย่อการ์ดให้พอดีกับจอเตี้ย
-    const scale = Math.max(0.5, Math.min(1, (height - 250) / card.offsetHeight));
+    const scale = Math.max(0.5, Math.min(1, (height - 250) / cardH));
     positions.push({ left: x - cardW / 2, bottom: 180, scale, transformOrigin: 'bottom center' });
     stops.push({ x, title: projects[i].title });
   });
@@ -55,7 +59,7 @@ export default function World({ projects, onVisit, onPick, city }) {
       setLayout(computeLayout(viewRef.current.clientWidth, viewRef.current.clientHeight, cardRefs.map((r) => r.current), projects));
     const observer = new ResizeObserver(update);
     observer.observe(viewRef.current);
-    cardRefs.forEach((r) => observer.observe(r.current));
+    cardRefs.forEach((r) => { observer.observe(r.current); observer.observe(r.current.querySelector('.panel')); });
     update();
     return () => observer.disconnect();
   }, [cardRefs, projects]);

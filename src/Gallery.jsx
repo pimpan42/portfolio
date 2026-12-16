@@ -20,6 +20,7 @@ export default function Gallery({ images, title }) {
         <img src={src} alt={`${title} ${t('รูปที่', 'image')} ${index + 1}`} onError={() => setBroken(true)} />
         <i>🔍</i>
       </button>
+      {!many && <div className="thumbs" />}
       {many && (
         <div className="thumbs">
           {images.map((s, i) => (

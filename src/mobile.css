@@ -1,0 +1,57 @@
+/* จอโทรศัพท์: รวมปุ่มเป็นแถบเดียว ย่อรูปและข้อความ (ใช้ body นำหน้าเพื่อให้ทับสไตล์หลัก) */
+.topbar { display:contents; }
+.more { display:none; font:600 .76rem 'Mali',sans-serif; color:var(--ink); background:none; border:0; text-decoration:underline; cursor:pointer; }
+
+@media (max-width:700px) {
+  body { font-size:14px; line-height:1.55; }
+
+  body .topbar { display:grid; grid-template-columns:1fr 1.6fr .65fr 1fr; gap:5px; position:fixed; top:8px; left:8px; right:8px; z-index:10;
+    padding:6px; background:var(--paper); border:2px solid var(--wood); border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,.2); }
+  body .topbar .toggles { display:contents; }
+  body .topbar > .btn, body .topbar .toggles > .btn { position:static; margin:0; padding:6px 2px; min-height:40px; font-size:.72rem; white-space:nowrap; line-height:1.3; box-shadow:none; border-radius:9px; }
+
+  body .topbar > .about { order:1; }
+  body .topbar > .quick { order:2; }
+  body .topbar .toggles > .btn { order:3; }
+
+  body .bag { left:10px; bottom:10px; }
+  body .auto { right:10px; bottom:10px; }
+  body .bag > .btn, body .auto { margin:0; padding:6px 12px; font-size:.78rem; box-shadow:0 3px 8px rgba(0,0,0,.25); border-radius:20px; }
+
+  body header { min-height:42vh; padding:80px 16px 0; }
+  body .board { border-width:3px; box-shadow:0 0 0 2px var(--wood-dark), 0 6px 14px rgba(0,0,0,.2); padding:14px 16px; }
+  body h1 { font-size:1.5rem; }
+  body .hint { margin-top:14px; font-size:.85rem; }
+
+  body .card { width:min(300px, 80vw); padding:10px; border-width:3px; box-shadow:0 0 0 2px var(--wood-dark), 0 6px 14px rgba(0,0,0,.25); }
+  body .card.near { box-shadow:0 0 0 2px var(--wood-dark), 0 0 14px 4px rgba(255,224,102,.55); }
+  body[data-mode="city"] .card.near { box-shadow:0 0 0 2px var(--wood-dark), 0 0 14px 4px #35e0c266; }
+  body .season { font-size:.72rem; }
+  body .photo { margin:7px 0; border-width:2px; }
+  body .thumbs { gap:4px; margin-bottom:6px; min-height:36px; }
+  body .thumbs button { width:36px; height:36px; }
+  body .card h2 { font-size:1rem; line-height:1.4; }
+  body .role { font-size:.76rem; }
+  body .tabs { gap:4px; margin:6px 0; }
+  body .tabs button { font-size:.74rem; }
+  /* ข้อความย่อไว้ 2 บรรทัด กด "อ่านเพิ่ม" แล้วขยาย */
+  body .panel { height:3.2em; overflow:hidden; font-size:.8rem; line-height:1.6; }
+  body .panel p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  body .panel li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  body .panel li:nth-child(n+3) { display:none; }
+  body .panel.open { height:auto; max-height:24vh; overflow:auto; }
+  body .panel.open p { display:block; }
+  body .panel.open li { white-space:normal; display:list-item; }
+  body .career ul.short li:nth-child(n+4) { display:none; }
+  body .more { display:block; margin:4px auto 0; }
+  body .tags span { font-size:.72rem; margin:4px 4px 0 0; }
+
+  body .weather span { opacity:.3; }
+  body .weather span:nth-child(even) { display:none; }
+
+  body .career { padding:14px 10px; }
+  body .career h2, body footer h2 { font-size:1.05rem; }
+  body .career p, body .career li { font-size:.82rem; }
+  body .chips button { font-size:.72rem; }
+  body footer .btn { font-size:.85rem; }
+}
