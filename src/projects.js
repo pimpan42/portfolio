@@ -8,7 +8,7 @@ export const PROFILE = {
   position: 'Frontend Developer · React.js · JavaScript',
   tagline: 'เลื่อนลงมาเดินชมผลงานด้วยกันนะ 🌱',
   contact: 'สนใจร่วมงานกัน ติดต่อได้เลย',
-  email: 'pimpan42@gmail.com',
+  email: 'pimpanza@gmail.com',
   phone: '',
   highlights: ['ประสบการณ์ประมาณ 5 ปี', 'งานหน่วยงานรัฐ ธนาคาร และโรงพยาบาล', 'พื้นฐาน UX/UI และ Mobile', 'เริ่มงานได้ภายใน 30 วัน'],
   // ข้อมูลส่วนตัวในฉากตกปลา: ปลา 1 ตัว = 1 หัวข้อ
@@ -18,7 +18,7 @@ export const PROFILE = {
     { fish: '🐡', title: 'ทักษะด้านเทคนิค', lines: ['JavaScript, React.js, Next.js, React Native, HTML5 / CSS3, REST API, Responsive Web Design', 'Material UI, Ant Design, Tailwind CSS, SQL / PostgreSQL, Java, C#, Xamarin'] },
     { fish: '🦐', title: 'เครื่องมือ', lines: ['Claude, ChatGPT, Figma, Git, OneWeb, Postman, Android Studio, Docker'] },
     { fish: '🐙', title: 'ออกแบบ UX/UI', lines: ['Figma, Adobe XD, UX/UI Design, Responsive Design'] },
-    { fish: '🐳', title: 'ติดต่อฉัน', lines: ['✉ pimpan42@gmail.com', '📍 Bangkok, Thailand', '🗓 เริ่มงานได้ทันที'] },
+    { fish: '🐳', title: 'ติดต่อฉัน', lines: ['✉ pimpanza@gmail.com', '📍 Bangkok, Thailand', '🗓 เริ่มงานได้ทันที'] },
   ],
   // รายการสำหรับหน้า "สรุปใน 30 วินาที"
   experience: [
@@ -49,7 +49,7 @@ export const PROFILE = {
     tagline: "Scroll down and take a walk through my work 🌱",
     contact: "Interested in working together? Get in touch",
     highlights: ["About 5 years of experience", "Government, banking and hospital projects", "UX/UI and mobile background", "Can start within 30 days"],
-    about: [{"fish": "🐟", "title": "About me", "lines": ["Pimpan Tavarothorn", "Frontend Developer with about 5 years of experience in React.js, REST API integration and system maintenance for government agencies, banks and hospitals", "I work with System Analysts and backend teams, and use Claude and ChatGPT to develop faster"]}, {"fish": "🐠", "title": "Education", "lines": ["Bachelor's degree in Information Technology (2018–2022)", "Faculty of Science and Technology, Suan Sunandha Rajabhat University"]}, {"fish": "🐡", "title": "Technical skills", "lines": ["JavaScript, React.js, Next.js, React Native, HTML5 / CSS3, REST API, Responsive Web Design", "Material UI, Ant Design, Tailwind CSS, SQL / PostgreSQL, Java, C#, Xamarin"]}, {"fish": "🦐", "title": "Tools", "lines": ["Claude, ChatGPT, Figma, Git, OneWeb, Postman, Android Studio, Docker"]}, {"fish": "🐙", "title": "UX/UI design", "lines": ["Figma, Adobe XD, UX/UI Design, Responsive Design"]}, {"fish": "🐳", "title": "Contact me", "lines": ["✉ pimpan42@gmail.com", "📍 Bangkok, Thailand", "🗓 Available immediately"]}],
+    about: [{"fish": "🐟", "title": "About me", "lines": ["Pimpan Tavarothorn", "Frontend Developer with about 5 years of experience in React.js, REST API integration and system maintenance for government agencies, banks and hospitals", "I work with System Analysts and backend teams, and use Claude and ChatGPT to develop faster"]}, {"fish": "🐠", "title": "Education", "lines": ["Bachelor's degree in Information Technology (2018–2022)", "Faculty of Science and Technology, Suan Sunandha Rajabhat University"]}, {"fish": "🐡", "title": "Technical skills", "lines": ["JavaScript, React.js, Next.js, React Native, HTML5 / CSS3, REST API, Responsive Web Design", "Material UI, Ant Design, Tailwind CSS, SQL / PostgreSQL, Java, C#, Xamarin"]}, {"fish": "🦐", "title": "Tools", "lines": ["Claude, ChatGPT, Figma, Git, OneWeb, Postman, Android Studio, Docker"]}, {"fish": "🐙", "title": "UX/UI design", "lines": ["Figma, Adobe XD, UX/UI Design, Responsive Design"]}, {"fish": "🐳", "title": "Contact me", "lines": ["✉ pimpanza@gmail.com", "📍 Bangkok, Thailand", "🗓 Available immediately"]}],
     experience: [["2026–Present", "e-Services, Department of Lands", "Frontend Developer"], ["2026", "Audit Workflow, GH Bank", "Project team"], ["2025–2026", "Project KPI, Government Savings Bank", "Tester"], ["2024–2025", "Chulalongkorn Small Animal Teaching Hospital", "MA / Frontend Developer"], ["2024", "e-Service MOL", "System Support · Data Recovery"], ["2023–2024", "VRU English Exam System", "Frontend Developer"], ["2023", "Pro-Check, NBTC", "MA / Developer"], ["2023", "National Institute of Educational Testing Service (NIETS)", "UX/UI Designer"], ["2022–2023", "PEA Electricity Meter App", "Developer · C#, Xamarin"], ["2021", "SABUY Solutions", "Frontend Developer"], ["2021", "Sunvending Technology", "Mobile Developer (Intern)"], ["Freelance", "Karin Dental Clinic", "Frontend Developer · HTML, CSS"]],
   },
 };
