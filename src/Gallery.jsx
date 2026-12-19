@@ -2,7 +2,7 @@ import { useT } from './lang.js';
 import { useRef, useState } from 'react';
 
 // รูปผลงานในป้าย: กดรูปเพื่อขยาย ถ้ามีหลายรูปจะมีรูปย่อให้เลือก
-export default function Gallery({ images, title }) {
+export default function Gallery({ images, title, icon }) {
   const t = useT();
   const [index, setIndex] = useState(0);
   const [broken, setBroken] = useState(false);
@@ -11,7 +11,8 @@ export default function Gallery({ images, title }) {
   const src = images[index];
   const move = (step) => setIndex((i) => (i + step + images.length) % images.length);
 
-  if (!src || broken) {
+  if (!src) return <div className="photo empty" aria-hidden="true"><span>{icon}</span></div>;
+  if (broken) {
     return <div className="photo"><span>{src ? `${t('ไม่พบรูป', 'Image not found')}: ${src}` : t('🖼️ รอใส่รูปผลงาน', '🖼️ Screenshot coming soon')}</span></div>;
   }
   return (

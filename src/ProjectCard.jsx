@@ -33,7 +33,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, style, near, onPi
   return (
     <article ref={ref} style={style} onClick={() => onPick(theme)} className={`card${show ? ' show' : ''}${near ? ' near' : ''}`}>
       <span className="season">{city ? season.replace(/^\S+/, (icon) => CITY_ICONS[icon] ?? icon) : season}</span>
-      <Gallery images={images} title={title} />
+      <Gallery images={images} title={title} icon={season.split(' ')[0]} />
       <h2>{title}</h2>
       {role && <p className="role">{role}</p>}
       <div className="tabs">

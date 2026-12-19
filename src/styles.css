@@ -102,3 +102,4 @@ button.photo { display:block; width:100%; padding:0; position:relative; cursor:z
 .lightbox > img { display:block; margin:0 auto; max-width:100%; max-height:74vh; }
 .lightbar { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; }
 .lightbar .btn { margin:8px 0 4px; }
+.photo.empty { background:#f3dfae; } .photo.empty span { font-size:3.2rem; opacity:.85; }
