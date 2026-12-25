@@ -102,7 +102,7 @@ export default function App() {
             {positions.map((x) => <li key={x} className="sticker pop">{x}</li>)}
           </ul>
           <Daisy className="d1" /><Daisy className="d2" /><Star className="s1" /><Star className="s2" /><Star className="s3" />
-          <a className="hint" href="#about">{t('เลื่อนลงมาดูได้เลย', 'Just scroll')} ↓</a>
+          <a className="hint" href="#about">{t('เลื่อนลงเพื่อดูผลงาน', 'Scroll down to view my work')} ↓</a>
         </section>
 
         {/* เกี่ยวกับฉัน */}
