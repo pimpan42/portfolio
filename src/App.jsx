@@ -103,7 +103,7 @@ export default function App() {
           <div className="id pop">
             <i className="strap" aria-hidden="true" />
             <h3>Employee card ★</h3>
-            <div className="face" aria-hidden="true">PT</div>
+            <img className="face" src="images/profile.jpg" alt={profile.fullName} />
             <dl>
               <dt>Name</dt><dd>{profile.fullName}</dd>
               <dt>Position</dt><dd>{positions[0]}</dd>
