@@ -13,7 +13,7 @@ export const PROFILE = {
   highlights: ['ประสบการณ์ประมาณ 5 ปี', 'งานหน่วยงานรัฐ ธนาคาร และโรงพยาบาล', 'พื้นฐาน UX/UI และ Mobile', 'เริ่มงานได้ทันที'],
   // ข้อมูลส่วนตัวในฉากตกปลา: ปลา 1 ตัว = 1 หัวข้อ
   about: [
-    { fish: '🐟', title: 'เกี่ยวกับฉัน', lines: ['Pimpan Tavarothorn', 'Frontend Developer ผู้สั่งสมประสบการณ์ราว 5 ปี ด้าน React.js การเชื่อมต่อ REST API และการดูแลระบบ ให้แก่หน่วยงานภาครัฐ ธนาคาร และโรงพยาบาล', 'ทำงานเคียงข้าง System Analyst และทีม Backend อย่างใกล้ชิด พร้อมพื้นฐานด้าน UX/UI และ Mobile ที่ช่วยถ่ายทอดความต้องการให้เป็นระบบที่ใช้งานง่ายและงดงาม'] },
+    { fish: '🐟', title: 'เกี่ยวกับฉัน', lines: ['Pimpan Tavarothorn', 'ปัจจุบันเป็น Frontend Developer มีประสบการณ์ทำงานประมาณ 5 ปี โดยพัฒนาเว็บด้วย React.js เชื่อมต่อ REST API และดูแลระบบให้กับหน่วยงานรัฐ ธนาคาร และโรงพยาบาล', 'ในการทำงานจะประสานงานกับ System Analyst และทีม Backend อย่างสม่ำเสมอ อีกทั้งมีพื้นฐานด้าน UX/UI และ Mobile จึงช่วยออกแบบหน้าจอให้ผู้ใช้งานได้ง่ายขึ้น'] },
     { fish: '🐠', title: 'การศึกษา', lines: ['ปริญญาตรี เทคโนโลยีสารสนเทศ (2018–2022)', 'คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏสวนสุนันทา'] },
     { fish: '🐡', title: 'ทักษะด้านเทคนิค', lines: ['JavaScript, React.js, Next.js, React Native, HTML5 / CSS3, REST API, Responsive Web Design', 'Material UI, Ant Design, Tailwind CSS, SQL / PostgreSQL, Java, C#, Xamarin'] },
     { fish: '🦐', title: 'เครื่องมือ', lines: ['Claude, ChatGPT, Figma, Git, OneWeb, Postman, Android Studio, Docker'] },
