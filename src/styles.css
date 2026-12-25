@@ -163,17 +163,78 @@ section { position: relative; }
 }
 @keyframes swing { 20% { rotate: -4deg; } 45% { rotate: 8deg; } 70% { rotate: 0deg; } 85% { rotate: 5deg; } }
 
-/* ===== จอเล็ก ===== */
-@media (max-width: 860px) {
-  .about, .skills, .book, .card { grid-template-columns: minmax(0, 1fr); }
-  .page:first-child { border-right: 0; border-bottom: 2px solid var(--blush); box-shadow: none; }
-  .page { padding: 20px 16px; }
-  .news, .s3, .s4, .d3, .c3 { display: none; }
-  .daisy { width: 58px; height: 58px; }
-  .d1 { right: 2%; top: 3%; width: 64px; height: 64px; }
-  .d2 { left: 2%; bottom: 3%; }
-  .card { padding: 34px 18px 30px; min-height: 0; }
-}
+/* ===== โทรศัพท์: จดหมายซ้อนกัน ===== */
+.letters { position: fixed; inset: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.letters header { display: flex; justify-content: space-between; align-items: center; padding: max(8px, env(safe-area-inset-top)) 16px 8px; background: var(--rose); color: var(--cream); }
+.letters .lang { min-width: 48px; min-height: 36px; border-radius: 20px; background: var(--cream); color: var(--rose); font-weight: 700; }
+.letters nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 8px max(8px, env(safe-area-inset-bottom)); background: var(--rose); color: var(--cream); }
+.letters nav button { display: grid; justify-items: center; min-height: 48px; border-radius: 14px; font-size: 12px; line-height: 1.3; padding-top: 4px; }
+.letters nav button span { font-size: 18px; line-height: 1.2; }
+.letters nav button[aria-current='true'] { background: var(--cream); color: var(--rose); font-weight: 700; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; container-type: size; }
+.stage { position: sticky; top: 0; height: 100cqh; margin-bottom: -100cqh; overflow: hidden; z-index: 1; }
+.snap { display: block; height: 100cqh; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.letter-card { position: absolute; inset: 24px 16px 46px; display: flex; flex-direction: column; gap: 8px; padding: 22px 18px 16px; background: var(--paper); border-radius: 16px; outline: 1.5px dashed var(--pink); outline-offset: -7px; box-shadow: 0 8px 22px rgba(120, 45, 75, .25); transition: transform .6s cubic-bezier(.25, .9, .3, 1), opacity .45s; }
+.letter-card.tone1 { background: #fbdde6; }
+.letter-card.tone2 { background: #e5eddc; }
+.letter-card.d0 { z-index: 3; }
+.letter-card.d1 { z-index: 2; transform: translateY(16px) scale(.95) rotate(2deg); }
+.letter-card.d2 { z-index: 1; transform: translateY(30px) scale(.9) rotate(-2.5deg); }
+.letter-card.deep { opacity: 0; transform: translateY(30px) scale(.9); pointer-events: none; }
+.letter-card.gone { z-index: 4; opacity: 0; transform: translateY(-105%) rotate(-9deg); pointer-events: none; }
+.letter-card:not(.d0) > :not(.tape) { opacity: .25; }
+.letter-card h2 { font-size: 21px; line-height: 1.5; color: var(--rose); }
+.letter-card .inside { flex: 1; min-height: 0; overflow: hidden; font-size: 13.5px; }
+.letter-card .inside.cut { -webkit-mask-image: linear-gradient(#000 calc(100% - 80px), transparent calc(100% - 36px)); mask-image: linear-gradient(#000 calc(100% - 80px), transparent calc(100% - 36px)); }
+.more { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; min-height: 40px; padding: 0 22px; white-space: nowrap; border-radius: 30px; background: var(--rose); color: var(--cream); border: 3px solid #fff; font-weight: 700; box-shadow: 0 4px 10px rgba(120, 45, 75, .3); }
+.sheet { position: fixed; inset: 0; z-index: 40; padding: 20px 12px; background: rgba(67, 36, 47, .55); animation: fade .25s; }
+.sheet article { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px 16px 12px; background: var(--paper); border-radius: 16px; animation: pull-up .35s cubic-bezier(.2, .9, .3, 1); }
+@keyframes pull-up { from { transform: translateY(40px); } }
+.sheet h2 { font-size: 21px; line-height: 1.5; color: var(--rose); }
+.sheet .inside { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sheet .stickers { margin: 6px 0 12px; }
+.sheet .job { margin-bottom: 14px; }
+.close { min-height: 46px; border-radius: 30px; background: var(--rose); color: var(--cream); font-weight: 700; }
+.letter-card .inside > p { margin-bottom: 8px; }
+.letter-card .inside ul, .sheet .inside ul:not(.stickers) { font-size: 12.5px; }
+.letter-card .stickers { margin: 4px 0 8px; gap: 5px; }
+.letter-card .sticker { font-size: 11.5px; border-width: 3px; padding: 0 10px; }
+.letter-card .job { margin-bottom: 8px; line-height: 1.5; }
+.letter-card .tags, .sheet .tags { margin-top: 10px; }
+.letter-card .tab { position: absolute; top: -12px; left: 18px; font-family: var(--display); background: var(--rose); color: var(--cream); border: 3px solid #fff; border-radius: 20px; padding: 0 12px; }
+.mini { list-style: none; }
+.mini li { display: grid; grid-template-columns: 78px 1fr; column-gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--pink); line-height: 1.45; }
+.mini span { grid-row: span 2; font-family: var(--hand); font-size: 11px; color: var(--rose); }
+.mini b { font-weight: 500; font-size: 12.5px; }
+.mini em { font-style: normal; font-size: 11px; opacity: .7; }
+
+/* รูปผลงาน ปัดซ้ายขวา */
+.swipe { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; flex: none; height: clamp(150px, 30cqh, 240px); }
+.swipe button { position: relative; flex: 0 0 100%; scroll-snap-align: center; background: #fff; border: 1px solid var(--blush); border-radius: 10px; padding: 6px; min-width: 0; }
+.swipe button:not(:only-child) { flex-basis: 90%; }
+.swipe img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.swipe small { position: absolute; right: 8px; bottom: 8px; background: var(--rose); color: #fff; border-radius: 12px; padding: 0 8px; }
+
+/* ปก: ซองจดหมาย */
+.letter-card.cover { min-height: 0; display: block; padding: 0; background: none; outline: 0; box-shadow: none; }
+.letter-card.cover .inside { height: 100%; overflow: visible; }
+.envelope { position: absolute; inset: 8% 0 2%; background: #d9799b; border-radius: 14px; box-shadow: 0 14px 30px rgba(120, 45, 75, .35); }
+.flap { position: absolute; left: 0; right: 0; bottom: 100%; height: 16%; background: #d9799b; clip-path: polygon(0 100%, 50% 0, 100% 100%); transform-origin: bottom; animation: open 1s ease .3s both; }
+@keyframes open { from { transform: scaleY(-1); } }
+.slip { position: absolute; left: 7%; right: 7%; top: -5%; bottom: 36%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; background: var(--paper); border-radius: 10px; box-shadow: 0 4px 14px rgba(120, 45, 75, .3); animation: rise 1s cubic-bezier(.2, 1.3, .4, 1) .7s both; }
+@keyframes rise { from { transform: translateY(40%); } }
+.slip img { width: auto; height: 36%; min-height: 0; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 4px 10px rgba(120, 45, 75, .3); rotate: -3deg; }
+.slip h1 { font-size: clamp(24px, 8vw, 36px); line-height: 1.4; color: var(--rose); }
+.slip em { font-family: var(--script); font-style: normal; font-size: 40px; line-height: .9; color: var(--pink); }
+.slip p { font-size: 11.5px; font-weight: 500; max-width: 26em; }
+.pocket { position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: var(--pink); border-radius: 0 0 14px 14px; clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); }
+.pocket::after { content: ''; position: absolute; inset: 0 8px 8px; border: 2px dashed rgba(255, 255, 255, .8); border-top: 0; border-radius: 0 0 10px 10px; }
+.seal { position: absolute; left: 50%; bottom: 10%; translate: -50% 0; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; border: 5px solid #fff; background: var(--sage); color: #fff; font-family: var(--display); font-size: 20px; box-shadow: 0 4px 10px rgba(120, 45, 75, .35); }
+.bye { text-align: center; padding-top: 20px; }
+.swipe-hint { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 5; text-align: center; font-family: var(--hand); font-weight: 500; color: var(--rose); animation: bob 1.4s ease-in-out infinite alternate; transition: opacity .3s; pointer-events: none; }
+.swipe-hint.off { opacity: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }

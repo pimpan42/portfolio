@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PROFILE, PROJECTS } from './projects.js';
 import { Lang } from './lang.js';
+import Letters from './Letters.jsx';
 
 const firstLang = () => new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'th';
 const localize = (item, en) => (en ? { ...item, ...item.en } : item);
 // ตัดอีโมจิหน้าข้อความออก เพื่อให้ดูเรียบหรู (ข้อความที่เหลือเหมือนเดิม)
 const plain = (s = '') => s.replace(/^[^\p{L}\p{N}]+/u, '').trim();
 const pad = (n) => String(n).padStart(2, '0');
+const PHONE = '(max-width: 860px)';
 
 const Daisy = ({ className = '' }) => (
   <svg className={`deco daisy ${className}`} viewBox="-50 -50 100 100" aria-hidden="true">
@@ -29,6 +31,13 @@ export default function App() {
   const profile = useMemo(() => localize(PROFILE, en), [en]);
   const projects = useMemo(() => PROJECTS.map((p) => localize(p, en)), [en]);
   const [box, setBox] = useState(null);
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    const query = window.matchMedia(PHONE);
+    const onChange = () => setPhone(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
   const about = profile.about;
   const positions = profile.position.split(' · ');
 
@@ -47,7 +56,7 @@ export default function App() {
     }, { threshold: 0.08 });
     document.querySelectorAll('.pop:not(.in)').forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [lang]);
+  }, [lang, phone]);
 
   useEffect(() => {
     if (!box) return undefined;
@@ -64,6 +73,9 @@ export default function App() {
 
   return (
     <Lang.Provider value={lang}>
+      {phone ? (
+        <Letters profile={profile} projects={projects} en={en} toggleLang={() => setLang(en ? 'th' : 'en')} lightbox={lightbox} />
+      ) : (<>
       <header className="top">
         <a className="brand" href="#cover">{profile.fullName}</a>
         <nav>
@@ -200,6 +212,7 @@ export default function App() {
           <Daisy className="d5" /><Daisy className="d6" /><Star className="s6" />
         </section>
       </main>
+      </>)}
 
       {box && (
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setBox(null)}>

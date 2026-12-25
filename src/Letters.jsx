@@ -1,0 +1,169 @@
+// เวอร์ชันโทรศัพท์: หน้าจออยู่กับที่ ปัดขึ้นเพื่อเปิดจดหมายทีละใบ
+import { useEffect, useRef, useState } from 'react';
+
+const plain = (s = '') => s.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+
+// เนื้อหาที่ยาวเกินการ์ดจะถูกตัด แล้วมีปุ่มให้กดอ่าน (ไม่เลื่อนในการ์ด จะได้ปัดรอบเดียวไปใบถัดไป)
+function Inside({ children, label, onMore }) {
+  const box = useRef(null);
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    const check = () => setLong(el.scrollHeight - el.clientHeight > 2);
+    const watch = new ResizeObserver(check);
+    watch.observe(el);
+    document.fonts?.ready.then(check);
+    check();
+    return () => watch.disconnect();
+  }, [children]);
+  return (
+    <>
+      <div className={`inside ${long ? 'cut' : ''}`} ref={box}>{children}</div>
+      {long && <button type="button" className="more" onClick={onMore}>{label}</button>}
+    </>
+  );
+}
+
+export default function Letters({ profile, projects, en, toggleLang, lightbox }) {
+  const t = (th, english) => (en ? english : th);
+  const about = profile.about;
+  const deck = useRef(null);
+  const [cur, setCur] = useState(0);
+  const [full, setFull] = useState(null); // การ์ดที่กำลังเปิดอ่านเต็ม
+  const jobs = [...profile.careers].sort((x, y) => (x.short === 'FREELANCE') - (y.short === 'FREELANCE') || parseInt(y.years, 10) - parseInt(x.years, 10));
+
+  const letters = [
+    { id: 'cover', group: 'cover', body: (
+      <div className="envelope">
+        <div className="flap" />
+        <div className="slip">
+          <img src="images/profile.jpg" alt={profile.fullName} />
+          <h1>{profile.fullName}</h1>
+          <em>portfolio</em>
+          <p>{profile.position}</p>
+        </div>
+        <div className="pocket" />
+        <span className="seal">PT</span>
+      </div>
+    ) },
+    { id: 'about', group: 'about', title: about[0].title, body: (
+      <>
+        <p>{about[0].lines[1]}</p>
+        <p>{about[0].lines[2]}</p>
+        <h3>{about[1].title}</h3>
+        {about[1].lines.map((l) => <p key={l}>{l}</p>)}
+        <ul className="stickers">{profile.highlights.map((h) => <li key={h} className="sticker">{h}</li>)}</ul>
+      </>
+    ) },
+    { id: 'skills', group: 'about', title: t('ทักษะและเครื่องมือ', 'Skills & tools'), body: (
+      <>
+        {about.slice(2, 5).map((a) => (
+          <div key={a.title}>
+            <h3>{a.title}</h3>
+            <ul className="stickers">{a.lines.join(', ').split(', ').map((x) => <li key={x} className="sticker">{x}</li>)}</ul>
+          </div>
+        ))}
+      </>
+    ) },
+    { id: 'summary', group: 'history', title: t('สรุปประวัติโดยย่อ', 'Profile summary'), body: (
+      <ol className="mini">
+        {profile.experience.map(([year, place, role]) => (
+          <li key={place + year}><span>{year}</span><b>{place}</b><em>{role}</em></li>
+        ))}
+      </ol>
+    ) },
+    { id: 'jobs', group: 'history', title: t('ประวัติการทำงาน', 'Work history'), body: jobs.map((c) => (
+      <div key={c.place} className="job">
+        <h3>{c.place}</h3>
+        <p className="when">{c.years} — {c.role}</p>
+        <ul>{c.works.map((w) => <li key={w}>{w}</li>)}</ul>
+      </div>
+    )) },
+    ...projects.map((p, i) => {
+      const images = p.images || (p.image ? [p.image] : []);
+      return { id: p.title, group: 'work', tab: `${i + 1} / ${projects.length}`, images, title: p.title, body: (
+        <>
+          <p className="when">{plain(p.season)}{p.role ? ` — ${p.role}` : ''}</p>
+          <p>{p.desc}</p>
+          {p.did?.length > 0 && <ul>{p.did.map((d) => <li key={d}>{d}</li>)}</ul>}
+          <div className="tags">{p.tags?.map((x) => <span key={x}>{x}</span>)}</div>
+        </>
+      ) };
+    }),
+    { id: 'contact', group: 'contact', title: profile.contact, body: (
+      <div className="bye">
+        <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <p>{plain(about[5].lines[1])} · {plain(about[5].lines[2])}</p>
+        <span className="badge">thank you ★</span>
+      </div>
+    ) },
+  ];
+
+  const onScroll = () => {
+    const el = deck.current;
+    setCur(Math.round(el.scrollTop / el.clientHeight));
+  };
+  const go = (i) => deck.current.scrollTo({ top: i * deck.current.clientHeight, behavior: 'smooth' });
+  useEffect(onScroll, []);
+  const open = full === null ? null : letters[full];
+
+  const tabs = [['about', t('เกี่ยวกับ', 'About'), '♡'], ['history', t('ประวัติ', 'History'), '✎'], ['work', t('ผลงาน', 'Work'), '✿'], ['contact', t('ติดต่อ', 'Contact'), '✉']];
+
+  return (
+    <div className="letters">
+      <header>
+        <button type="button" className="brand" onClick={() => go(0)}>{profile.fullName}</button>
+        <button type="button" className="lang" onClick={toggleLang} aria-label={t('Switch to English', 'เปลี่ยนเป็นภาษาไทย')}>{en ? 'TH' : 'EN'}</button>
+      </header>
+
+      <main className="scroll" ref={deck} onScroll={onScroll}>
+        <div className="stage">
+          {letters.map((l, i) => {
+            const d = i - cur;
+            const place = d < 0 ? 'gone' : d > 2 ? 'deep' : `d${d}`;
+            return (
+              <article key={l.id} className={`letter-card ${l.group} tone${i % 3} ${place}`} inert={d !== 0}>
+                {l.id !== 'cover' && <i className="deco tape" aria-hidden="true" />}
+                {l.tab && <span className="tab">{l.tab}</span>}
+                {l.images?.length > 0 && Math.abs(d) < 3 && (
+                  <div className="swipe">
+                    {l.images.map((src, k) => (
+                      <button key={src} type="button" onClick={() => lightbox(l.images, k, l.title)} aria-label={`${l.title} ${k + 1}`}>
+                        <img src={src} alt="" />
+                        {l.images.length > 1 && <small>{k + 1}/{l.images.length}</small>}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {l.title && <h2>{l.title}</h2>}
+                {l.id === 'cover'
+                  ? <div className="inside">{l.body}</div>
+                  : <Inside label={t('ดูทั้งหมด', 'Read all')} onMore={() => setFull(i)}>{l.body}</Inside>}
+              </article>
+            );
+          })}
+          <p className={`swipe-hint ${cur ? 'off' : ''}`}>{t('เลื่อนขึ้นเปิดดูผลงาน', 'Swipe up to view my work')} ↑</p>
+        </div>
+        {letters.map((l) => <i key={l.id} className="snap" />)}
+      </main>
+
+      <nav>
+        {tabs.map(([group, label, icon]) => (
+          <button key={group} type="button" aria-current={letters[cur]?.group === group} onClick={() => go(letters.findIndex((l) => l.group === group))}>
+            <span aria-hidden="true">{icon}</span>{label}
+          </button>
+        ))}
+      </nav>
+
+      {open && (
+        <div className="sheet" role="dialog" aria-modal="true" aria-label={open.title}>
+          <article>
+            <h2>{open.title}</h2>
+            <div className="inside">{open.body}</div>
+            <button type="button" className="close" onClick={() => setFull(null)}>{t('ปิด', 'Close')} ✕</button>
+          </article>
+        </div>
+      )}
+    </div>
+  );
+}
