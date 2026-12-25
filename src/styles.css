@@ -45,7 +45,10 @@ ul { padding-left: 18px; }
 .lb-bar button:hover { color: var(--gold); }
 
 @keyframes jiggle { 25% { rotate: -7deg; scale: 1.1; } 50% { rotate: 6deg; } 75% { rotate: -3deg; } }
-.sticker:hover { animation: jiggle .5s ease-in-out infinite; }
+/* เฉพาะเมาส์: จอสัมผัสจะค้างสถานะ hover ไว้ใต้นิ้ว ทำให้ป้ายเด้งรัว */
+@media (hover: hover) and (pointer: fine) {
+  .sticker:hover { animation: jiggle .6s ease-in-out; }
+}
 
 /* ===== โทรศัพท์: จดหมายซ้อนกัน ===== */
 .letters { position: fixed; inset: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }

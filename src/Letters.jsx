@@ -141,13 +141,22 @@ export default function Letters({ wide, blocked, profile, projects, en, toggleLa
     if (!wide) return undefined;
     let last = 0;
     let turned = 0;
+    let size = 0;
+    let armed = false;
     const onWheel = (e) => {
-      if (e.ctrlKey) return;
+      // ปัดซ้ายขวาปล่อยให้รูปผลงานเลื่อนเอง
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault();
       const now = Date.now();
-      const quiet = now - last > 180;
+      const gap = now - last;
+      const mag = Math.abs(e.deltaY);
+      // นับเป็นการปัดครั้งใหม่เมื่อ: หยุดไปแล้วครู่หนึ่ง / หมุนล้อเมาส์อีกคลิก / แรงพุ่งขึ้นอีกรอบ
+      // (แรงเฉื่อยของทัชแพดจะส่งถี่ ๆ และค่อย ๆ เบาลง จึงไม่เข้าเงื่อนไข)
+      if (gap > 200 || (now - turned > 500 && ((gap > 60 && mag >= 50) || (mag > 20 && mag > size * 2)))) armed = true;
       last = now;
-      if (Math.abs(e.deltaY) < 8 || (!quiet && now - turned < 700)) return;
+      size = mag;
+      if (!armed || mag < 8) return;
+      armed = false;
       turned = now;
       const at = Math.round(el.scrollTop / el.clientHeight);
       el.scrollTo({ top: (at + Math.sign(e.deltaY)) * el.clientHeight, behavior: 'smooth' });
