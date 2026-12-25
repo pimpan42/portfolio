@@ -70,7 +70,7 @@ ul { padding-left: 18px; }
 .letter-card:not(.d0) > :not(.tape) { opacity: .25; }
 .letter-card h2 { font-size: 21px; line-height: 1.5; color: var(--rose); }
 .letter-card .inside { flex: 1; min-height: 0; overflow: hidden; font-size: 13.5px; }
-.letter-card .inside.cut { -webkit-mask-image: linear-gradient(#000 calc(100% - 80px), transparent calc(100% - 36px)); mask-image: linear-gradient(#000 calc(100% - 80px), transparent calc(100% - 36px)); }
+.letter-card .inside.clipped { -webkit-mask-image: linear-gradient(#000 calc(100% - 80px), transparent calc(100% - 36px)); mask-image: linear-gradient(#000 calc(100% - 80px), transparent calc(100% - 36px)); }
 .more { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; min-height: 40px; padding: 0 22px; white-space: nowrap; border-radius: 30px; background: var(--rose); color: var(--cream); border: 3px solid #fff; font-weight: 700; box-shadow: 0 4px 10px rgba(120, 45, 75, .3); }
 .sheet { position: fixed; inset: 0; z-index: 40; padding: 20px 12px; background: rgba(67, 36, 47, .55); animation: fade .25s; }
 .sheet article { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px 16px 12px; background: var(--paper); border-radius: 16px; animation: pull-up .35s cubic-bezier(.2, .9, .3, 1); }

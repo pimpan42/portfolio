@@ -21,7 +21,7 @@ function Inside({ children, label, onMore }) {
   }, [children]);
   return (
     <>
-      <div className={`inside ${long ? 'cut' : ''}`} ref={box}>{children}</div>
+      <div className={`inside ${long ? 'clipped' : ''}`} ref={box}>{children}</div>
       {long && <button type="button" className="more" onClick={onMore}>{label}</button>}
     </>
   );
