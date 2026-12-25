@@ -7,14 +7,14 @@ const Lace = ({ d }) => (
     <path className="lace-hole" d={d} />
   </>
 );
-export const Gem = ({ className }) => (
+const Gem = ({ className }) => (
   <svg className={`gem ${className}`} viewBox="0 0 40 36" aria-hidden="true">
     <path className="body" d="M20 34C6 24 2 18 2 11 2 5 6 2 11 2c4 0 7 2 9 6 2-4 5-6 9-6 5 0 9 3 9 9 0 7-4 13-18 23Z" />
     <path className="facet" d="M20 27 9 13l5-5 6 5 6-5 5 5Z" />
     <circle className="shine" cx="10" cy="9" r="3" />
   </svg>
 );
-export const Pearl = ({ className }) => (
+const Pearl = ({ className }) => (
   <svg className={`pearl ${className}`} viewBox="-30 -30 60 60" aria-hidden="true">
     {[0, 72, 144, 216, 288].map((a) => <circle key={a} cy="-15" r="12" transform={`rotate(${a})`} />)}
     <circle className="eye" r="8" />

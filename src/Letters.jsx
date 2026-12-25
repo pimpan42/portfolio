@@ -1,7 +1,8 @@
 // หน้าจออยู่กับที่ เลื่อนทีละจังหวะ: เปิดซอง แล้วดูจดหมายทีละใบ
 // โทรศัพท์: ใบบนลอยออกไป / จอคอม (wide): ใบใหม่ขึ้นมาจากด้านล่าง ซองค้างเป็นฉากหลัง
 import { useEffect, useRef, useState } from 'react';
-import Envelope, { Gem, Pearl } from './Envelope.jsx';
+import Envelope from './Envelope.jsx';
+import Scrapbook, { Bow, Stamp, Postmark, Wax } from './Deco.jsx';
 
 const plain = (s = '') => s.replace(/^[^\p{L}\p{N}]+/u, '').trim();
 
@@ -43,13 +44,16 @@ export default function Letters({ wide, blocked, profile, projects, en, toggleLa
       wide ? (
         <>
           <div className="env-box"><Envelope opened={opened} name={profile.fullName} position={profile.position} width={500} /></div>
-          <Pearl className="c-p1" /><Pearl className="c-p2" /><Gem className="c-g1" /><Gem className="c-g2" />
         </>
       ) : <Envelope opened={opened} name={profile.fullName} position={profile.position} />
     ) },
     { id: 'about', group: 'about', title: about[0].title, body: (
       <>
-        <img className="avatar" src="images/profile.jpg" alt={profile.fullName} />
+        <figure className="holder">
+          <i className="hook" aria-hidden="true" />
+          <img src="images/profile.jpg" alt={profile.fullName} />
+          <figcaption><b>{profile.fullName}</b><small>{profile.position.split(' · ')[0]}</small></figcaption>
+        </figure>
         <p>{about[0].lines[1]}</p>
         <p>{about[0].lines[2]}</p>
         <h3>{about[1].title}</h3>
@@ -93,10 +97,33 @@ export default function Letters({ wide, blocked, profile, projects, en, toggleLa
       ) };
     }),
     { id: 'contact', group: 'contact', title: profile.contact, body: (
-      <div className="bye">
-        <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <p>{plain(about[5].lines[1])} · {plain(about[5].lines[2])}</p>
-        <span className="badge">thank you ★</span>
+      <div className="invite">
+        <div className="inv-env" aria-hidden="true">
+          <i className="creases" />
+          <div className="inv-flap">
+            {/* ฝาพับลงจากขอบบน ปลายมน */}
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100L97 17 64 93Q60 100 53 100H47Q40 100 36 93L3 17Z" /></svg>
+            <b>Pimpan<br />Portfolio</b>
+          </div>
+        </div>
+        <div className="inv-card">
+          <h2>{profile.contact}</h2>
+          <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <p className="where">{plain(about[5].lines[1])}</p>
+          <figure className="inv-stamp">
+            <img src="images/profile.jpg" alt={profile.fullName} />
+            <figcaption>{plain(about[5].lines[2])}</figcaption>
+          </figure>
+        </div>
+        <svg className="aster a" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-15V15M-13-7.5 13 7.5M-13 7.5 13-7.5" /></svg>
+        <svg className="plane" viewBox="0 0 120 60" aria-hidden="true">
+          <path className="trail" d="M2 52C24 60 40 44 34 36s-16 6-2 12 36-4 50-18" />
+          <path className="paper" d="M76 26 118 4 100 46 92 32Z" />
+          <path className="fold" d="M118 4 92 32" />
+        </svg>
+        {['h1', 'h2', 'h3', 'h4'].map((h) => <i key={h} className={`float-heart ${h}`} aria-hidden="true">♥</i>)}
+        <Bow className="swing" />
+        <svg className="aster b" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-15V15M-13-7.5 13 7.5M-13 7.5 13-7.5" /></svg>
       </div>
     ) },
   ];
@@ -154,14 +181,33 @@ export default function Letters({ wide, blocked, profile, projects, en, toggleLa
 
       <main className="scroll" ref={deck} onScroll={onScroll}>
         <div className="stage">
+          <Scrapbook t={t} email={profile.email}
+            skills={about[2].lines.join(', ').split(', ').slice(0, 7)}
+            images={projects.map((p) => p.images?.[0] || p.image).filter(Boolean).slice(0, 3)} />
           {letters.map((l, i) => {
             const d = i - cur;
             const place = !wide ? (d < 0 ? 'gone' : d > 2 ? 'deep' : `d${d}`)
               : d > 0 ? (i === 0 ? 'd0' : 'wait') : d < -2 && i ? 'deep' : `d${-d > 2 ? 'x' : -d}`;
             return (
-              <article key={l.id} className={`letter-card ${l.group} tone${i % 3} ${place}`} inert={d !== 0}>
-                {l.id !== 'cover' && <i className="deco tape" aria-hidden="true" />}
+              <article key={l.id} className={`letter-card ${l.group} ${l.id === 'about' ? 'profile' : ''} tone${i % 3} ${place}`} inert={d !== 0}>
+                {!['cover', 'about', 'contact'].includes(l.id) && <i className="deco tape" aria-hidden="true" />}
+                {l.id === 'about' && (
+                  <div className="file-deco" aria-hidden="true">
+                    <span className="file-tab">personal file</span>
+                    <span className="binder" />
+                    <span className="bulldog" />
+                    <span className="sticky"><i /><Bow className="sticky-bow" /></span>
+                    <span className="approved">{plain(about[5].lines[2])}<small>available now</small></span>
+                    <i className="spark a" /><i className="spark b" /><i className="spark c" />
+                    <svg className="heart-clip" viewBox="0 0 60 54"><path d="M30 50C10 36 4 28 4 17 4 9 10 4 17 4c6 0 10 4 13 9 3-5 7-9 13-9 7 0 13 5 13 13 0 8-5 15-18 25-8-7-14-13-14-20 0-4 3-7 6-7s6 3 6 6" /></svg>
+                  </div>
+                )}
                 {l.tab && <span className="tab">{l.tab}</span>}
+                {!['cover', 'about', 'contact'].includes(l.id) && [
+                  <Bow key="bow" className="pin" />,
+                  <span key="stamp" className="pin mailed"><Postmark /><Stamp /></span>,
+                  <Wax key="wax" className="pin" />,
+                ][i % 3]}
                 {l.images?.length > 0 && Math.abs(d) < 3 && (
                   <div className="swipe">
                     {l.images.map((src, k) => (

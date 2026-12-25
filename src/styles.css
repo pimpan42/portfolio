@@ -29,10 +29,6 @@ ul { padding-left: 18px; }
 .env-box .rule { font-size: 14px; }
 .env-box .flourish { width: 76px; height: 76px; }
 .env-box .gem.seal { width: 78px; height: 70px; }
-.gem.c-g1 { right: 9%; bottom: 20%; width: 64px; height: 58px; rotate: 14deg; }
-.gem.c-g2 { left: 11%; top: 6%; width: 46px; height: 42px; rotate: -16deg; }
-.pearl.c-p1 { right: 4%; top: 16%; width: 110px; height: 110px; }
-.pearl.c-p2 { left: 7%; bottom: 14%; width: 70px; height: 70px; }
 .hint { font-family: var(--hand); font-weight: 500; color: var(--rose); animation: bob 1.4s ease-in-out infinite alternate; }
 @keyframes bob { to { translate: 0 7px; } }
 
@@ -125,7 +121,6 @@ ul { padding-left: 18px; }
 .flourish { position: absolute; top: -2px; width: 50px; height: 50px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
 .flourish.tl { left: -2px; }
 .flourish.tr { right: -2px; scale: -1 1; }
-.letter-card .avatar { float: right; width: 92px; height: 112px; margin: 2px 0 8px 12px; object-fit: cover; object-position: top; border: 4px solid #fff; border-radius: 50%; outline: 1.5px solid var(--pink); box-shadow: 0 4px 12px rgba(120, 45, 75, .25); }
 .slip h1 { font-size: clamp(28px, 9.6vw, 44px); line-height: 1.4; color: var(--rose); }
 .slip em { font-family: var(--script); font-style: normal; font-size: 46px; line-height: .9; color: var(--pink); }
 .rule { font-size: 11px; letter-spacing: .4em; color: var(--pink); }
@@ -147,7 +142,6 @@ ul { padding-left: 18px; }
 .g2 .facet { fill: #c2d6bf; }
 .f1 { right: -8px; bottom: -10px; width: 52px; height: 52px; }
 .f2 { left: -8px; top: -14px; width: 40px; height: 40px; }
-.bye { text-align: center; padding-top: 20px; }
 .swipe-hint { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 5; text-align: center; font-family: var(--hand); font-weight: 500; color: var(--rose); animation: bob 1.4s ease-in-out infinite alternate; transition: opacity .3s; pointer-events: none; }
 .swipe-hint.off { opacity: 0; }
 
@@ -176,12 +170,10 @@ ul { padding-left: 18px; }
 .wide .letter-card .inside ul:not(.stickers) { font-size: 14px; }
 .wide .letter-card .sticker { font-size: 13px; padding: 1px 14px; }
 .wide .letter-card:not(.cover) { padding: 34px 44px 24px; }
-.wide .letter-card .avatar { width: 190px; height: 230px; margin-left: 36px; }
 .wide .mini { columns: 2; column-gap: 36px; }
 .wide .mini li { break-inside: avoid; padding: 8px 0; grid-template-columns: 96px 1fr; }
 .wide .letter-card.history .inside:has(.job) { columns: 2; column-gap: 36px; }
 .wide .job { break-inside: avoid; }
-.wide .bye { padding-top: 90px; }
 /* การ์ดผลงาน: รูปซ้าย ข้อความขวา */
 .wide .letter-card.work { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 32px; }
 .wide .work .swipe { grid-column: 1; grid-row: 1 / -1; height: auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); max-height: 100%; align-self: center; width: 100%; aspect-ratio: 4 / 3; overflow: visible; }
@@ -191,17 +183,218 @@ ul { padding-left: 18px; }
 .wide .work h2 { grid-column: 2; grid-row: 1; }
 .wide .work .inside { grid-column: 2; grid-row: 2; }
 .wide .sheet article { max-width: 760px; margin: 0 auto; }
-.wide .swipe-hint { bottom: 4px; }
+.wide .swipe-hint { bottom: 18px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
 
-/* จอคอม: ตอนปิดเป็นซองเตี้ยอยู่กลางจอ พอเปิด ซองเลื่อนลงแล้วการ์ดเลื่อนขึ้นพ้นซอง */
-.wide .env-box .envelope { inset: 38% 0 0; translate: 0 -30%; transition: translate .9s cubic-bezier(.3, .8, .3, 1) .3s; }
-.wide .env-box .envelope.open { translate: 0 0; }
-.wide .env-box .slip { top: -56%; bottom: 22%; transform: translateY(44%) scale(.9); }
-.wide .env-box .open .slip { transform: none; }
+/* ตอนปิดเป็นซองเตี้ยอยู่กลางจอ พอเปิด ซองเลื่อนลงแล้วการ์ดเลื่อนขึ้นพ้นซอง */
+.letters .envelope { inset: 38% 0 0; translate: 0 -30%; transition: translate .9s cubic-bezier(.3, .8, .3, 1) .3s; }
+.letters .envelope.open { translate: 0 0; }
+.letters .slip { top: -56%; bottom: 22%; transform: translateY(44%) scale(.9); }
+.letters .open .slip { transform: none; }
 /* ระหว่างเลื่อนขึ้น ไม่ให้การ์ดโผล่พ้นใต้ซอง */
-.wide .env-box .slip { clip-path: inset(-20px -20px 32% -20px); transition: transform .9s cubic-bezier(.2, 1.3, .4, 1) .75s, opacity .3s .75s, clip-path .9s ease .75s; }
-.wide .env-box .open .slip { clip-path: inset(-20px -20px -20px -20px); }
+.letters .slip { clip-path: inset(-20px -20px 32% -20px); transition: transform .9s cubic-bezier(.2, 1.3, .4, 1) .75s, opacity .3s .75s, clip-path .9s ease .75s; }
+.letters .open .slip { clip-path: inset(-20px -20px -20px -20px); }
+
+/* ===== ของตัดแปะ ===== */
+.letters .scroll { background: repeating-linear-gradient(90deg, rgba(244, 195, 209, .34) 0 18px, transparent 18px 36px), var(--cream); }
+/* ขอบลูกไม้บนและล่างของจอ */
+.stage::before, .stage::after { content: ''; position: absolute; left: 0; right: 0; height: 16px; z-index: 6; pointer-events: none; background: radial-gradient(circle at 50% 0, var(--pink) 2.5px, transparent 3px) 0 0 / 22px 16px, radial-gradient(circle at 50% 0, #fff 12px, transparent 13px) 0 0 / 22px 16px; filter: drop-shadow(0 1px 2px rgba(168, 66, 106, .3)); }
+.stage::before { top: 0; }
+.stage::after { bottom: 0; transform: scaleY(-1); }
+
+.cut { position: absolute; overflow: visible; filter: drop-shadow(0 3px 3px rgba(120, 45, 75, .3)); pointer-events: none; }
+.bow path, .bow rect { fill: var(--pink); stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; }
+.bow .fold { fill: none; stroke: var(--rose); stroke-width: 1.5; stroke-linecap: round; opacity: .55; }
+.stamp .edge { fill: #fff; }
+.stamp .hole { fill: var(--blush); }
+.stamp .art { fill: #fbe3ea; stroke: var(--rose); stroke-width: 1; }
+.stamp .leaf { fill: var(--sage); stroke: #6f8f6c; stroke-width: 1.6; stroke-linecap: round; }
+.stamp .bloom { fill: var(--pink); stroke: var(--rose); stroke-width: 1; }
+.stamp text, .postmark text { font: 700 8px var(--sans); text-anchor: middle; fill: var(--rose); }
+.postmark circle, .postmark path { fill: none; stroke: var(--rose); stroke-width: 1.4; opacity: .65; }
+.wax .blob { fill: #b4567a; }
+.wax circle { fill: #c4688b; stroke: #9d4166; stroke-width: 2; }
+.wax .mono { fill: #e59ab5; }
+
+/* ของที่หนีบมุมขวาบนของจดหมายแต่ละใบ */
+.pin { position: absolute; z-index: 3; right: -8px; top: -20px; pointer-events: none; }
+.bow.pin { width: 62px; height: 52px; rotate: 14deg; }
+.wax.pin { width: 46px; height: 46px; top: -16px; }
+.mailed { width: 92px; height: 58px; }
+.mailed .stamp { right: 0; top: 0; width: 40px; height: 50px; rotate: 8deg; }
+.mailed .postmark { left: 0; top: 14px; width: 74px; height: 40px; }
+.letter-card:not(.d0) > .pin { opacity: 0; }
+
+.scrapbook { position: absolute; inset: 0; pointer-events: none; transition: opacity .5s; }
+.scrapbook > * { position: absolute; }
+.barcode { display: block; height: 22px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
+.postcard-cut { display: grid; grid-template-columns: 1fr; padding: 10px 14px 14px; background: var(--paper); border: 7px solid var(--blush); border-radius: 8px; box-shadow: 0 8px 18px rgba(120, 45, 75, .25); left: 1.5%; top: 6%; width: min(17vw, 260px); rotate: -6deg; font-size: clamp(9px, .8vw, 12px); }
+.postcard-cut > b { font-family: var(--script); font-weight: 400; font-size: 2.6em; line-height: 1.1; color: var(--rose); }
+.postcard-cut > div p { font-family: var(--hand); color: var(--rose); }
+.postcard-cut .lines { border-top: 1px solid var(--pink); margin-top: 4px; padding-top: 4px; color: var(--ink); overflow-wrap: anywhere; }
+.postcard-cut .stamp { right: -12px; top: -16px; width: 44px; height: 55px; rotate: 9deg; }
+.receipt { left: 3%; bottom: 6%; width: min(13vw, 200px); padding: 14px 14px 12px; background: #fffdf8; rotate: 4deg; font-size: clamp(9px, .75vw, 11px); box-shadow: 0 8px 18px rgba(120, 45, 75, .25); }
+.receipt b { display: block; text-align: center; font-family: var(--script); font-weight: 400; font-size: 2.4em; line-height: 1.2; color: var(--rose); }
+.receipt ul { list-style: none; padding: 4px 0; border-block: 1px dashed var(--ink); }
+.receipt li { display: flex; justify-content: space-between; gap: 6px; }
+.receipt ul { margin-bottom: 8px; }
+.snapshot { width: min(14vw, 210px); padding: 8px 8px 4px; background: #fff; box-shadow: 0 8px 18px rgba(120, 45, 75, .28); text-align: center; }
+.snapshot::before { content: ''; position: absolute; left: 30%; top: -9px; width: 40%; height: 18px; background: rgba(158, 183, 155, .8); rotate: -3deg; }
+.snapshot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.snapshot figcaption { font-family: var(--hand); font-size: 11px; color: var(--rose); }
+.snapshot.s1 { right: 2.5%; top: 6%; rotate: 6deg; }
+.snapshot.s2 { right: 4%; top: 36%; rotate: -5deg; }
+.snapshot.s3 { right: 2%; bottom: 6%; rotate: 4deg; }
+.ticket-cut { display: flex; align-items: center; gap: 10px; left: 11%; top: 46%; padding: 8px 14px; background: var(--blush); border: 2px dashed #fff; outline: 4px solid var(--blush); rotate: -10deg; font-family: var(--display); color: var(--rose); box-shadow: 0 6px 14px rgba(120, 45, 75, .25); }
+.ticket-cut small { display: block; font: 700 9px var(--sans); text-transform: uppercase; }
+.ticket-cut .barcode { width: 34px; }
+.scrapbook .b1 { left: 17%; top: 3%; width: 84px; height: 70px; rotate: -16deg; }
+.scrapbook .b2 { right: 16%; bottom: 5%; width: 70px; height: 58px; rotate: 14deg; }
+.scrapbook .t1 { left: 16%; bottom: 8%; width: 54px; height: 68px; rotate: -8deg; }
+.scrapbook .t2 { right: 17%; top: 8%; width: 54px; height: 68px; rotate: 10deg; }
+.scrapbook .m1 { left: 12%; top: 33%; width: 120px; height: 64px; rotate: -12deg; }
+.scrapbook .w1 { right: 17%; top: 55%; width: 58px; height: 58px; }
+/* หลังเปิดจดหมายใบอื่น ให้ฉากหลังจางลง ข้อความจะได้เด่น */
+.stage:has(.letter-card.cover:not(.d0)) .scrapbook { opacity: .6; }
+
+/* โทรศัพท์ไม่มีที่ด้านข้าง จึงแปะเฉพาะมุมซอง */
+.letters:not(.wide) .scrapbook > :not(.b1, .t2, .m1) { display: none; }
+.letters:not(.wide) .scrapbook { z-index: 5; }
+.letters:not(.wide) .scrapbook .b1 { left: -4px; top: 20px; width: 66px; height: 56px; }
+.letters:not(.wide) .scrapbook .t2 { right: 4px; top: 18px; width: 40px; height: 50px; }
+.letters:not(.wide) .scrapbook .m1 { left: auto; right: 24px; top: 34px; width: 84px; height: 46px; }
+.letters:not(.wide) .stage:has(.letter-card.cover:not(.d0)) .scrapbook { opacity: 0; }
+
+.swipe-hint { bottom: 18px; z-index: 7; }
+
+/* ===== การ์ดข้อมูลส่วนตัว: แฟ้มประวัติ ===== */
+.letter-card.profile { padding-left: 42px; background: var(--paper) repeating-linear-gradient(transparent 0 27px, rgba(158, 183, 155, .28) 27px 28px); outline: 0; border: 3px solid var(--pink); }
+.file-deco > * { position: absolute; pointer-events: none; }
+.file-tab { left: 18px; bottom: 100%; padding: 1px 22px 0; background: var(--pink); color: #fff; border-radius: 12px 26px 0 0; font-family: var(--script); font-size: 20px; line-height: 1.2; }
+.binder { left: 8px; top: 12px; bottom: 12px; width: 24px; border-radius: 6px; border-inline: 2px dashed #fff; background: radial-gradient(circle, var(--cream) 5px, transparent 6px) 50% 0 / 24px 46px, var(--blush); }
+.bulldog { right: 34%; top: -16px; width: 56px; height: 30px; background: linear-gradient(#c4688b, #9d4166); border-radius: 4px 4px 8px 8px; box-shadow: 0 4px 6px rgba(120, 45, 75, .35); }
+.bulldog::before { content: ''; position: absolute; left: 14px; bottom: 100%; width: 22px; height: 16px; border: 3px solid #a9a5a8; border-bottom: 0; border-radius: 12px 12px 0 0; }
+.sticky { display: none; }
+.approved { right: 14px; bottom: 12px; padding: 2px 14px; border: 3px double var(--rose); border-radius: 8px; color: var(--rose); font-weight: 700; font-size: 13px; text-align: center; rotate: -9deg; opacity: .85; background: rgba(255, 253, 244, .8); }
+.approved small { display: block; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+.spark { width: 34px; height: 34px; background: var(--pink); clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 80% 92%, 50% 71%, 20% 92%, 31% 57%, 2% 35%, 38% 35%); }
+.spark.a { right: -10px; top: 46%; rotate: 12deg; }
+.spark.b { left: -12px; bottom: 16%; width: 26px; height: 26px; background: var(--sage); rotate: -10deg; }
+.spark.c { display: none; }
+.heart-clip { right: -6px; top: -16px; width: 46px; height: 42px; rotate: 12deg; fill: none; stroke: #a9a5a8; stroke-width: 3.5; stroke-linecap: round; }
+
+/* บัตรห้อยคอ */
+.holder { float: right; position: relative; width: 112px; margin: 14px 0 8px 12px; padding: 14px 8px 6px; background: var(--pink); border-radius: 12px; outline: 1.5px dashed #fff; outline-offset: -5px; text-align: center; rotate: 3deg; box-shadow: 0 6px 12px rgba(120, 45, 75, .3); }
+.hook { position: absolute; left: 50%; top: -14px; width: 14px; height: 24px; margin-left: -7px; border: 3px solid #a9a5a8; border-radius: 8px; background: #fff; }
+.holder img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; background: #fff; border-radius: 6px; }
+.holder b { display: block; font-size: 9px; line-height: 1.4; margin-top: 4px; color: var(--ink); }
+.holder small { display: block; font-size: 8px; line-height: 1.3; color: var(--ink); }
+
+.wide .letter-card.profile { padding-left: 74px; }
+.wide .letter-card.profile .binder { left: 18px; }
+.wide .profile .inside { padding-right: 290px; }
+.wide .profile .holder { position: absolute; right: 56px; top: 86px; float: none; width: 210px; margin: 0; padding: 22px 14px 12px; }
+.wide .profile .holder::before { content: ''; position: absolute; left: 50%; bottom: calc(100% + 8px); width: 26px; height: 90px; margin-left: -13px; background: radial-gradient(circle, #fff 3px, transparent 4px) 0 0 / 26px 20px var(--rose); }
+.wide .profile .holder b { font-size: 14px; }
+.wide .profile .holder small { font-size: 11px; }
+.wide .sticky { display: block; left: 46%; bottom: 34px; width: 170px; padding: 24px 14px 16px; background: var(--cream); font-family: var(--hand); font-size: 17px; line-height: 1.5; color: var(--rose); text-align: center; rotate: -4deg; box-shadow: 0 8px 16px rgba(120, 45, 75, .25); }
+.sticky i { position: absolute; left: 18px; top: -14px; width: 14px; height: 40px; border: 2.5px solid #a9a5a8; border-radius: 9px; }
+.wide .approved { right: 64px; bottom: 44px; padding: 8px 26px; font-size: 20px; }
+.wide .approved small { font-size: 10px; }
+.wide .spark { width: 54px; height: 54px; }
+.wide .spark.b { bottom: 30%; width: 36px; height: 36px; }
+.wide .spark.c { display: block; left: 30%; bottom: 40px; width: 30px; height: 30px; background: var(--blush); }
+/* โทรศัพท์: ป้ายจุดเด่นซ้ำกับข้อความและตราประทับ จึงซ่อนเพื่อให้พอดีใบ */
+.letters:not(.wide) .profile .inside { font-size: 12.5px; line-height: 1.65; }
+.letters:not(.wide) .profile .stickers { display: none; }
+.letters:not(.wide) .profile .holder { width: 100px; }
+.letters:not(.wide) .approved { bottom: 8px; font-size: 11px; }
+.wide .sticky { height: 110px; }
+.sticky .sticky-bow { left: 45px; top: 26px; width: 80px; height: 66px; }
+/* โทรศัพท์: ซองเตี้ย จึงซ่อนการ์ดที่ซ้อนอยู่ข้างหลังไว้จนกว่าจะเลื่อนผ่านจดหมาย */
+.letters:not(.wide) .letter-card.cover.d0 ~ .letter-card { opacity: 0; }
+
+/* ===== การ์ดติดต่อ: ซองแดงกับโปสการ์ด ===== */
+.letter-card.contact { background: #f8cdd9; outline: 0; }
+.letter-card.contact > h2 { display: none; }
+.contact .inside { position: relative; }
+.invite { position: absolute; inset: 0; }
+.letter-card .inv-card h2 { font-size: 20px; color: #fff; }
+.inv-card .mail { color: #fff; font-size: 15px; margin: 2px 0; }
+.inv-card .where { font-size: 12px; opacity: .9; }
+/* แสตมป์รูปถ่าย ขอบหยัก */
+.inv-stamp { position: absolute; right: 12px; top: -90px; width: 86px; padding: 7px; rotate: 6deg; background: radial-gradient(circle, #a8343a 3px, #fff 3.5px) -6px -6px / 12px 12px; filter: drop-shadow(0 4px 6px rgba(60, 10, 20, .4)); }
+.inv-stamp::before { content: ''; position: absolute; inset: 4px; background: #fff; }
+.inv-stamp img { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+.inv-stamp figcaption { position: absolute; left: -38px; bottom: -6px; white-space: nowrap; padding: 2px 10px; border-radius: 14px; background: #ee92ad; font-size: 11px; font-weight: 700; rotate: -10deg; }
+.aster { position: absolute; width: 44px; height: 44px; fill: none; stroke: #fffdf4; stroke-width: 7; stroke-linecap: round; }
+.aster.a { right: 2%; top: 6%; }
+.aster.b { left: -6px; bottom: 30%; width: 36px; height: 36px; }
+
+.wide .letter-card .inv-card h2 { font-size: 34px; }
+.wide .inv-card .mail { font-size: 30px; margin: 8px 0; }
+.wide .inv-card .where { font-size: 16px; }
+.wide .inv-stamp { right: 40px; top: -150px; width: 170px; padding: 11px; }
+.wide .inv-stamp figcaption { font-size: 16px; padding: 4px 18px; left: -70px; }
+.wide .aster { width: 90px; height: 90px; }
+.wide .aster.a { right: 29%; top: 5%; }
+.wide .aster.b { left: 1%; bottom: 8%; width: 70px; height: 70px; }
+
+/* ซองแดง: มุมคม มีรอยพับ และเว้นที่ให้ฝาซองไม่โดนตัด */
+.creases { position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent calc(50% - 1px), rgba(255, 255, 255, .22) 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat, linear-gradient(to bottom left, transparent calc(50% - 1px), rgba(255, 255, 255, .22) 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat; }
+
+/* ของตกแต่งที่ขยับได้ */
+.invite .aster { animation: spin 9s linear infinite; }
+.invite .aster.b { animation-direction: reverse; }
+@keyframes spin { to { rotate: 360deg; } }
+.plane { position: absolute; right: 8%; bottom: 9%; width: 46%; overflow: visible; animation: fly 3.4s ease-in-out infinite alternate; pointer-events: none; }
+.plane .paper { fill: #fffdf4; stroke: #fffdf4; stroke-width: 2; stroke-linejoin: round; }
+.plane .fold { stroke: #e59ab5; stroke-width: 1.5; }
+.plane .trail { fill: none; stroke: #fbd3de; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 7; animation: trail 1.2s linear infinite; }
+@keyframes fly { from { translate: -14px 6px; rotate: -4deg; } to { translate: 8px -10px; rotate: 4deg; } }
+@keyframes trail { to { stroke-dashoffset: -20; } }
+.float-heart { position: absolute; font-style: normal; color: #ee92ad; font-size: 22px; opacity: 0; text-shadow: 0 0 3px #fff; animation: rise-heart 4s ease-in infinite; pointer-events: none; z-index: 2; }
+.float-heart.h1 { left: 6%; bottom: 14%; }
+.float-heart.h2 { left: 22%; bottom: 4%; animation-delay: 1.1s; font-size: 16px; }
+.float-heart.h3 { right: 5%; bottom: 30%; animation-delay: 2s; }
+.float-heart.h4 { right: 34%; bottom: 66%; animation-delay: 3s; font-size: 15px; }
+@keyframes rise-heart { 0% { translate: 0 20px; scale: .5; opacity: 0; } 20% { opacity: 1; } 100% { translate: 10px -90px; scale: 1.15; opacity: 0; } }
+.invite .swing { left: -4px; top: 3%; width: 64px; height: 54px; transform-origin: 50% 20%; animation: sway 2.2s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -14deg; } to { rotate: 12deg; } }
+.inv-stamp { animation: sway-stamp 3s ease-in-out infinite alternate; }
+@keyframes sway-stamp { from { rotate: 3deg; } to { rotate: 10deg; } }
+.wide .float-heart { font-size: 40px; }
+.wide .float-heart.h2, .wide .float-heart.h4 { font-size: 28px; }
+.wide .plane { width: 24%; right: 6%; bottom: 10%; }
+.wide .invite .swing { left: 2%; top: 4%; width: 110px; height: 92px; }
+
+/* ซองแดง: ขอบบนเป็นเส้นตรงมุมฉาก ฝาพับลงมาทับตัวซอง */
+.inv-env { position: absolute; left: 0; top: 6%; width: 90%; height: 56%; background: #b9474b; rotate: -6deg; box-shadow: 0 10px 20px rgba(120, 30, 45, .3); }
+.inv-flap { position: absolute; left: 0; top: 0; width: 100%; height: 66%; filter: drop-shadow(0 5px 5px rgba(70, 10, 25, .35)); }
+.inv-flap svg { display: block; width: 100%; height: 100%; }
+.inv-flap path { fill: #a3353a; }
+.inv-flap b { position: absolute; left: 50%; top: 34%; translate: -50% -50%; rotate: -5deg; white-space: nowrap; font-family: var(--display); font-weight: 400; font-size: 13px; line-height: 1.2; text-align: center; color: #fff; background: #ee92ad; border-radius: 50%; padding: 6px 18px; }
+.inv-card { position: absolute; right: 0; bottom: 3%; width: 92%; height: 58%; display: flex; flex-direction: column; align-items: flex-start; padding: 16px; background: #a8343a; color: #fff; rotate: 3deg; box-shadow: 0 -2px 6px rgba(70, 10, 25, .25), 0 12px 24px rgba(120, 30, 45, .4); }
+.inv-stamp { top: 12px; right: 12px; width: 70px; }
+.inv-stamp figcaption { left: -58px; bottom: -4px; }
+
+.wide .inv-env { left: 3%; top: 8%; width: 64%; height: 62%; }
+.wide .inv-flap b { font-size: 28px; padding: 12px 40px; }
+.wide .inv-card { right: 3%; bottom: 4%; width: 66%; height: 58%; padding: 34px 40px; }
+.wide .inv-stamp { top: 26px; right: 32px; width: 150px; }
+.wide .inv-stamp figcaption { left: -96px; bottom: 0; }
+
+/* โทรศัพท์: การ์ดติดต่อเตี้ยลงและอยู่กลางจอ */
+.letters:not(.wide) .letter-card.contact { height: min(400px, calc(100cqh - 80px)); margin-block: auto; }
+.letters:not(.wide) .inv-card .mail { margin-top: 62px; font-size: 14px; }
+.letters:not(.wide) .invite .swing { top: -2%; width: 52px; height: 44px; }
+
+/* โทรศัพท์: ซองหน้าแรกเตี้ยลง (แนวนอน) */
+.letters:not(.wide) .envelope { inset: 50% 0 8%; translate: 0 -50%; }
+.letters:not(.wide) .envelope.open { translate: 0 0; }
+.letters:not(.wide) .slip { top: -112%; }
+.letters:not(.wide) .inv-env { left: 5%; width: 85%; top: 7%; }
+.letters:not(.wide) .inv-card { right: 3%; width: 88%; bottom: 4%; }
